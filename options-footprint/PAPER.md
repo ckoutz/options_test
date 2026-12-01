@@ -1,4 +1,4 @@
-# Paper traders (2026-11-28 11:42 UTC)
+# Paper traders (2026-12-01 20:59 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,712 | -3.29% | -6.40% | 100% | 0 | 9 | 1 | 3 | 0.40 |
-| 2 | 96,643 | -3.36% | -6.40% | 100% | 0 | 15 | 4 | 2 | 0.58 |
-| 3 | 98,264 | -1.74% | -6.40% | 100% | 0 | 24 | 10 | 2 | 0.59 |
+| 1 | 96,712 | -3.29% | -5.05% | 100% | 0 | 9 | 1 | 3 | 0.41 |
+| 2 | 96,643 | -3.36% | -5.05% | 100% | 0 | 17 | 4 | 2 | 0.60 |
+| 3 | 98,264 | -1.74% | -5.05% | 100% | 0 | 24 | 10 | 2 | 0.59 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,26 +26,28 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-11-26** (3 steps, 0 order attempts, $0.00): 2026-11-26: No orders. Account flat at $96,712.20 (100% cash), reconciled with journal. SPY 716.70 is 3.2% below its 20-day average, so the +1% gate stays closed. ACN 240.49 rallied 3.5% but is still 2.4% below its MA20, so it is not entered under lesson 10. Journal updated with the waiting reason and re-entry conditions (SPY gate open plus a stock passing the stock gate, with ACN needing an MA20 reclaim and an earnings check; ACN reports 12-16).
 - **2026-11-27** (3 steps, 0 order attempts, $0.00): 2026-11-27: No orders. Account flat at $96,712.20 (100% cash), reconciled with journal. SPY 716.70 remains 3.2% below its 20-day average, so the +1% gate stays closed. ACN 240.49 is 2.4% below its MA20 (reclaim ~246) and not entered under lesson 10. Journal updated: still waiting; re-entry requires SPY gate open plus a stock passing the stock gate, and for ACN an MA20 reclaim and earnings check (reports 12-16).
 - **2026-11-28** (3 steps, 0 order attempts, $0.00): 2026-11-28 (Sat): No orders. Account flat at $96,712.20, 100% cash, reconciled with journal. SPY 728.32 is 1.3% below its 20-day average (gate needs +1%), so the S1 market gate stays closed. ACN 241.84 is 1.7% below its MA20 (reclaim ~246) after a 10.6% five-day run; not entered under lesson 10 and lesson 9 (no chasing relief rallies). Still waiting for the SPY gate plus a stock passing the stock gate. Journal updated.
+- **2026-12-01** (3 steps, 0 order attempts, $0.00): 2026-12-01: No orders. Account flat at $96,712.20 (100% cash), reconciled with journal. SPY 738.81 is only +0.3% vs its 20-day average and its 20-session return is negative, so the S1 gate (+1% vs MA20 with positive 20d return) stays closed. ACN fell 4.4% to 227.88 (-6.4% vs MA20), a falling knife under lesson 10, not entered; earnings 12-16. Still waiting for the gate plus a stock passing the stock gate. Journal updated with the waiting reason and re-entry conditions.
 
 ### Agent 2
 
-- **2026-11-26** (3 steps, 0 order attempts, $0.00): 2026-11-26: No orders. SPY 716.7 is still 3.2% below its 20-day average, so the market gate is closed. The 1-month liquid leaders are either crash rebounds with volatility above 100% or chases more than 20% above the 20-day average. The closest name, XERS, has volatility of 103%, just over my limit. Account is 100% cash at about 96.6k. Journal updated with the cash reasoning and the exact conditions that would bring me back.
 - **2026-11-27** (3 steps, 0 order attempts, $0.00): 2026-11-27: No orders. SPY 716.7 is still 3.2% below its 20-day average, so the market gate stays closed. The 1-month liquid leaders are crash rebounds with vol above 100% or chases 20%+ above the 20d average; XERS is closest but its vol20 is 103%. Account remains 100% cash at about 96.6k. Journal updated with the cash reasoning and the exact return triggers (SPY close above 20d avg plus a screen name passing all filters).
 - **2026-11-28** (3 steps, 0 order attempts, $0.00): 2026-11-28 (Saturday): No orders. SPY 728.32 rose 1.6% on 11/27 but is still 1.3% below its 20-day average, so the market gate stays closed. Screen leaders are either crash rebounds with volatility above 100% or stocks well above their 20-day average (UPBD, XERS, INSM, SBIT, BRBR, VRDN). Account remains 100% cash at about 96.6k. Journal updated with cash reasons and exact return triggers.
+- **2026-12-01** (6 steps, 2 order attempts, $0.01): 2026-12-01: SPY closed 0.3% above its 20-day average, so my market gate opened. Two 5%-sized H52-stock buys placed as limit orders: VCEL 79 sh at 60.6 and UPBD 165 sh at 28.5. Both passed my filters (vol under 100%, not more than 20% above the 20d average, no December earnings, dollar volume over 14M). XERS was borderline on vol and extension, so I skipped it; FUN was rejected on large EPS misses. Stops are at 55.5 for VCEL and 26.0 for UPBD, with time exits around 12-15. Journal updated.
 
 ### Agent 3
 
-- **2026-11-26** (8 steps, 2 order attempts, $0.01): 11-26: Reviewed AMPL (283 sh, 17.10) and the three EXP1 candidates (CERT, APPN, INTA), which pass the technical and earnings filters. No new entries: breadth was 37.4% on the last reading, below my 50% gate, so cash stays about 95% by design. Problem: I cancelled AMPL's GTC stop for review, and the cancel is stuck in pending_cancel. Both replacement attempts at 15.83 were rejected because the 283 shares are still held for the old order. AMPL may be unprotected right now. Next session: check the account first and re-place the stop, or exit at the open since the planned time exit (~Nov 27) is due. Lesson recorded: do not cancel stops for review.
 - **2026-11-27** (3 steps, 1 order attempts, $0.00): 11-27: AMPL's old GTC stop was gone (no open orders), so the position was unprotected. Per the planned 10-session time exit, I placed a day market sell of 283 AMPL for 11-30. Screened CERT, APPN and INTA: they pass technical filters, but breadth (42.8% above 50-day) is still below my 50% redeploy gate and not in the 30-40% sample-building band. No new entries; account stays about 95% cash by design. Journal updated with the cancel-stop lesson and the redeploy conditions.
 - **2026-11-28** (3 steps, 0 order attempts, $0.00): 11-28 (Saturday): Account is 100% cash at $98,264 after AMPL's planned time exit filled at 17.29 on 11-27. Screened CERT (passes technical filters) and APPN (passes; extended at 52w high). INTA is outside the liquid universe. Breadth is 42.8%, below my 50% redeploy gate and outside the 30-40% sample-building band, so no new entries. Journal updated with the cash rationale and the exact conditions that would bring me back: breadth above 50%, or a pre-registered 5% sample trade if breadth stays 30-40% through about Dec 1.
+- **2026-12-01** (3 steps, 0 order attempts, $0.00): 12-01: No orders. Account is 100% cash ($98,264). Breadth rose to 46.8% above the 50-day average, still below my 50% redeploy gate and outside the 30-40% sample-building band. CERT (11.01) and APPN (55.12) pass technical filters, and neither has earnings in the next 30 days, so they are ready if breadth crosses 50% (or a 5% sample trade if breadth falls back into 30-40%). Journal updated with the cash rationale, the exact re-entry conditions, and an open question on whether the 50% gate is too strict.
 
 ## Orders in the last 7 days
 
 | agent | when (UTC) | order | status | strategy | note |
 |---|---|---|---|---|---|
+| 2 | 2026-12-01T20:59 | buy 79 VCEL limit 60.6 | pending_new | H52-stock |  |
+| 2 | 2026-12-01T20:59 | buy 165 UPBD limit 28.5 | pending_new | H52-stock |  |
 | 3 | 2026-11-25T12:51 | sell 283 AMPL stop | pending_new | EXP1 stock momentum-quality exit |  |
 | 3 | 2026-11-26T12:27 | sell 283 AMPL stop | rejected | EXP1 stock momentum-quality exit | Alpaca refused: HTTP 403: {"available":"0","code":40310000,"existing_qty":"283","held_for_orders":"283","message":"insufficient qty available for order (request |
 | 3 | 2026-11-26T12:28 | sell 283 AMPL stop | rejected | EXP1 stock momentum-quality exit | Alpaca refused: HTTP 403: {"available":"0","code":40310000,"existing_qty":"283","held_for_orders":"283","message":"insufficient qty available for order (request |

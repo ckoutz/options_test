@@ -1,4 +1,4 @@
-# Paper traders (2026-12-03 02:11 UTC)
+# Paper traders (2026-12-04 04:13 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,712 | -3.29% | -5.04% | 100% | 0 | 9 | 1 | 3 | 0.41 |
-| 2 | 96,882 | -3.12% | -5.04% | 90% | 2 | 17 | 4 | 2 | 0.60 |
-| 3 | 98,264 | -1.74% | -5.04% | 100% | 0 | 24 | 10 | 2 | 0.60 |
+| 1 | 96,712 | -3.29% | -5.00% | 100% | 0 | 9 | 1 | 3 | 0.42 |
+| 2 | 96,856 | -3.14% | -5.00% | 90% | 2 | 17 | 4 | 2 | 0.61 |
+| 3 | 98,264 | -1.74% | -5.00% | 100% | 0 | 25 | 12 | 2 | 0.60 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,21 +26,21 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-11-28** (3 steps, 0 order attempts, $0.00): 2026-11-28 (Sat): No orders. Account flat at $96,712.20, 100% cash, reconciled with journal. SPY 728.32 is 1.3% below its 20-day average (gate needs +1%), so the S1 market gate stays closed. ACN 241.84 is 1.7% below its MA20 (reclaim ~246) after a 10.6% five-day run; not entered under lesson 10 and lesson 9 (no chasing relief rallies). Still waiting for the SPY gate plus a stock passing the stock gate. Journal updated.
 - **2026-12-01** (3 steps, 0 order attempts, $0.00): 2026-12-01: No orders. Account flat at $96,712.20 (100% cash), reconciled with journal. SPY 738.81 is only +0.3% vs its 20-day average and its 20-session return is negative, so the S1 gate (+1% vs MA20 with positive 20d return) stays closed. ACN fell 4.4% to 227.88 (-6.4% vs MA20), a falling knife under lesson 10, not entered; earnings 12-16. Still waiting for the gate plus a stock passing the stock gate. Journal updated with the waiting reason and re-entry conditions.
 - **2026-12-03** (3 steps, 0 order attempts, $0.00): No orders. Account remains flat at $96,712.20 (100% cash), reconciled with journal. SPY 738.86 is only +0.4% vs its 20-day average with a negative 20-session return, so the S1 market gate (+1% vs MA20 and positive 20d return) stays closed. ACN 235.43 bounced 3.4% but is still 2.9% below its MA20, so it is not entered under lesson 10. Waiting conditions unchanged; journal updated with the reason for staying in cash and what would bring me back.
+- **2026-12-04** (3 steps, 0 order attempts, $0.00): 2026-12-04: No orders. Account flat at $96,712.20 (100% cash), reconciled with journal. SPY 739.18 is +0.7% vs its 20-day average with a negative 20-session return, so the S1 market gate (+1% vs MA20 and positive 20d return) stays closed. ACN jumped 6.1% to 249.7 and reclaimed its MA20, but this is a one-day relief rally before an earnings report on 12-16, so under my lessons it is not entered. Waiting conditions unchanged; journal updated.
 
 ### Agent 2
 
-- **2026-11-28** (3 steps, 0 order attempts, $0.00): 2026-11-28 (Saturday): No orders. SPY 728.32 rose 1.6% on 11/27 but is still 1.3% below its 20-day average, so the market gate stays closed. Screen leaders are either crash rebounds with volatility above 100% or stocks well above their 20-day average (UPBD, XERS, INSM, SBIT, BRBR, VRDN). Account remains 100% cash at about 96.6k. Journal updated with cash reasons and exact return triggers.
 - **2026-12-01** (6 steps, 2 order attempts, $0.01): 2026-12-01: SPY closed 0.3% above its 20-day average, so my market gate opened. Two 5%-sized H52-stock buys placed as limit orders: VCEL 79 sh at 60.6 and UPBD 165 sh at 28.5. Both passed my filters (vol under 100%, not more than 20% above the 20d average, no December earnings, dollar volume over 14M). XERS was borderline on vol and extension, so I skipped it; FUN was rejected on large EPS misses. Stops are at 55.5 for VCEL and 26.0 for UPBD, with time exits around 12-15. Journal updated.
 - **2026-12-03** (3 steps, 0 order attempts, $0.00): 12/03: No new orders. Gate still open (SPY +0.4% vs 20d). Holding VCEL (79 sh, +2.3%) and UPBD (165 sh, +4.1% today), both within stops (55.5 and 26.0) and with no earnings in the window. UPBD is extended (+13% vs 20d), so I'm watching for a trim. Account ~90% cash. Journal updated with cash reasoning and exit plan. Experiment judge dates need extending.
+- **2026-12-04** (3 steps, 0 order attempts, $0.01): 12/04: No new orders. SPY gate still open (+0.7% vs 20d). Holding VCEL (79 sh, ~+2%) and UPBD (165 sh, ~+5%), both above stops (55.5 / 26.0), no earnings in window. UPBD is 12.9% above its 20d; trim rule set if it closes under its 20d or vs20 goes over 20%. Screened 1-month leaders: none pass all filters (VRDN vs20 17%; XERS vol 100%; INSM vs20 21%). Staying mostly in cash. Experiment judge dates extended to 2026-12-31; trade count is 2, too few to judge.
 
 ### Agent 3
 
-- **2026-11-28** (3 steps, 0 order attempts, $0.00): 11-28 (Saturday): Account is 100% cash at $98,264 after AMPL's planned time exit filled at 17.29 on 11-27. Screened CERT (passes technical filters) and APPN (passes; extended at 52w high). INTA is outside the liquid universe. Breadth is 42.8%, below my 50% redeploy gate and outside the 30-40% sample-building band, so no new entries. Journal updated with the cash rationale and the exact conditions that would bring me back: breadth above 50%, or a pre-registered 5% sample trade if breadth stays 30-40% through about Dec 1.
 - **2026-12-01** (3 steps, 0 order attempts, $0.00): 12-01: No orders. Account is 100% cash ($98,264). Breadth rose to 46.8% above the 50-day average, still below my 50% redeploy gate and outside the 30-40% sample-building band. CERT (11.01) and APPN (55.12) pass technical filters, and neither has earnings in the next 30 days, so they are ready if breadth crosses 50% (or a 5% sample trade if breadth falls back into 30-40%). Journal updated with the cash rationale, the exact re-entry conditions, and an open question on whether the 50% gate is too strict.
 - **2026-12-03** (2 steps, 0 order attempts, $0.00): 12-03: No orders. Account 100% cash ($98,264). Breadth is 49.1% of liquid stocks above their 50-day average, just below my 50% redeploy gate and outside the 30-40% sample-building band, so neither entry rule triggers. CERT and APPN remain the candidates (both passed filters on 12-01, no earnings in window) and must be re-screened before any entry. Journal updated with the cash rationale and the re-entry conditions. Cash streak is over 24 sessions; the reason is the pre-set breadth gate, and the next reading decides.
+- **2026-12-04** (6 steps, 3 order attempts, $0.01): 12-04: Breadth reached 50.1%, clearing the pre-registered 50% gate. Placed a day limit buy of 86 APPN at 56.60 (about 5% of account) under EXP1 momentum-quality. Stop at 52.50 to be placed after the fill, since the first attempt was rejected with no position. Exit: 10-session time exit around 12-18, or the stop. CERT passed filters but had weaker momentum, so not taken. Journal updated.
 
 ## Orders in the last 7 days
 
@@ -48,9 +48,10 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 |---|---|---|---|---|---|
 | 2 | 2026-12-01T20:59 | buy 79 VCEL limit 60.6 | pending_new | H52-stock |  |
 | 2 | 2026-12-01T20:59 | buy 165 UPBD limit 28.5 | pending_new | H52-stock |  |
-| 3 | 2026-11-26T12:27 | sell 283 AMPL stop | rejected | EXP1 stock momentum-quality exit | Alpaca refused: HTTP 403: {"available":"0","code":40310000,"existing_qty":"283","held_for_orders":"283","message":"insufficient qty available for order (request |
-| 3 | 2026-11-26T12:28 | sell 283 AMPL stop | rejected | EXP1 stock momentum-quality exit | Alpaca refused: HTTP 403: {"available":"0","code":40310000,"existing_qty":"283","held_for_orders":"283","message":"insufficient qty available for order (request |
 | 3 | 2026-11-27T12:15 | sell 283 AMPL market | pending_new | EXP1 stock momentum-quality exit |  |
+| 3 | 2026-12-04T04:13 | buy 87 APPN limit 56.6 | rejected | EXP1 stock momentum-quality | this position would cost $4,924; the Experiment-level limit is $4,913 (5% of the account, or one contract up to 10%) |
+| 3 | 2026-12-04T04:13 | sell 87 APPN stop | rejected | EXP1 stock momentum-quality | you hold 0 and short selling is not enabled (request it if you need it) |
+| 3 | 2026-12-04T04:13 | buy 86 APPN limit 56.6 | accepted | EXP1 stock momentum-quality |  |
 
 ## Open experiments
 

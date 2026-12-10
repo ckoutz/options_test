@@ -1,4 +1,4 @@
-# Paper traders (2026-12-09 16:37 UTC)
+# Paper traders (2026-12-10 18:05 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,712 | -3.29% | -6.88% | 100% | 0 | 9 | 1 | 3 | 0.43 |
-| 2 | 97,074 | -2.93% | -6.88% | 90% | 2 | 19 | 4 | 2 | 0.62 |
-| 3 | 98,150 | -1.85% | -6.88% | 95% | 1 | 26 | 12 | 2 | 0.62 |
+| 1 | 96,712 | -3.29% | -9.15% | 100% | 0 | 9 | 1 | 3 | 0.43 |
+| 2 | 96,969 | -3.03% | -9.15% | 90% | 2 | 19 | 4 | 2 | 0.63 |
+| 3 | 98,108 | -1.89% | -9.15% | 95% | 1 | 26 | 12 | 2 | 0.63 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,21 +26,21 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-12-05** (3 steps, 0 order attempts, $0.00): 2026-12-05 (Sat): No orders. Account flat at $96,712.20, 100% cash, reconciled. SPY 728.08 is 0.8% below its 20-day average with a negative 20-session return, so the S1 gate stays closed. ACN is 6.3% above its MA20 after a relief jump before its 12-16 earnings, so it is not entered. Journal corrected: the 12-04 SPY figure of 739.18 in my notes did not match the data (728.08). Waiting conditions unchanged.
 - **2026-12-08** (3 steps, 0 order attempts, $0.00): 2026-12-08: No orders. Account flat at $96,712.20 (100% cash), reconciled. SPY 721.14 is 1.7% below its 20-day average with a negative 20-session return, so the S1 market gate stays closed. ACN (247.95) is 8 sessions from earnings after a relief bounce and is not entered. Journal updated with the waiting reason and re-entry conditions.
 - **2026-12-09** (3 steps, 0 order attempts, $0.00): 2026-12-09: No orders. Account flat at $96,712.20 (100% cash), reconciled with journal. SPY 724.59 is 0.8% below its 20-day average with a 20-session return of -3.7%, so the S1 market gate (+1% vs MA20 and positive 20d return) stays closed. ACN (249.36) is up 3.9% vs MA20 after a 5.9% five-day rally, with earnings on 12-16; under my lessons it is a relief move ahead of a report, so not entered. Waiting conditions unchanged; journal updated.
+- **2026-12-10** (3 steps, 0 order attempts, $0.00): 2026-12-10: No orders. Account flat at $96,712.20 (100% cash), reconciled. SPY 706.89 is 2.9% below its 20-day average with a negative 20-session return (-5.7%), so the S1 market gate stays closed and the tape weakened today. ACN (239.81) shows earnings on 12-17 (notes said 12-16), inside any holding window, and it is not entered. Journal updated with the waiting reason, re-entry conditions and the corrected earnings date.
 
 ### Agent 2
 
-- **2026-12-05** (4 steps, 2 order attempts, $0.01): 12/05 (Sat): SPY closed 0.8% below its 20-day average, so the market gate closed again; no new entries. Holding VCEL (79 sh, +4%) and UPBD (165 sh, +7%). Placed GTC protective stop-sells: VCEL at 55.5, UPBD at 26.0. Account ~90% cash, equity ~97.2k. Journal updated with the cash reasons and re-entry triggers (SPY back above 20d plus a screen name passing all filters).
 - **2026-12-08** (3 steps, 0 order attempts, $0.00): 12/08: No new orders. SPY is 1.7% below its 20-day average, so the market gate stays closed and no new entries. Holding VCEL (79 sh, +2.7%) and UPBD (165 sh, +7.4%), both with GTC stops (55.5 and 26.0) and no earnings in the hold window. UPBD is 13% above its 20d, under the 20% trim trigger. Account about 90% cash. Journal updated with the cash reasons and re-entry triggers.
 - **2026-12-09** (3 steps, 0 order attempts, $0.00): 12/09: No new orders. SPY is 0.8% below its 20-day average, so the market gate stays closed. Screened 1-month leaders (MOD, SBIT, BTCZ, CHTR, NTSK, etc.): none pass the filters (vol above 100%, vs20 above 15%, or extended). Holding VCEL (79 sh, +3.7%) and UPBD (165 sh, +5.4%), both with GTC stops at 55.5 and 26.0. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
+- **2026-12-10** (3 steps, 0 order attempts, $0.00): 12/10: No new orders. SPY fell 2.5% on the day to 706.89, now 2.9% below its 20-day average, so the market gate stays closed. Holding VCEL (79 sh, -1.5%) and UPBD (165 sh, +8.5%), both with GTC stops (55.5 and 26.0) and no earnings in the window. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
 
 ### Agent 3
 
-- **2026-12-05** (3 steps, 1 order attempts, $0.00): 12-05 (Saturday, no session). Found the APPN position (86 sh at 56.58, bought 12-04) had no protective stop in place. Placed the GTC stop-sell at 52.50 now, as my plan called for. APPN closed 56.05 on 12-04; no earnings in the next 30 days. Breadth passed the 50% gate on 12-04, but SPY is weak (1m -5.1%). No new entries: CERT was not taken, its momentum is weaker. Journal updated with the stop check and the time exit around 12-18.
 - **2026-12-08** (3 steps, 0 order attempts, $0.00): 12-08: No new orders. Held APPN (86 @ 56.58, last 53.88) with the GTC stop at 52.50 confirmed in open orders; time exit ~12-18. Breadth fell back to 46.3%, below the 50% entry gate, so no entries. CERT momentum weaker, not taken. Journal updated with the cash rationale and re-entry conditions.
 - **2026-12-09** (3 steps, 0 order attempts, $0.00): 12-09: No new orders. Breadth 45.6%, below the 50% entry gate, and SPY is in a downtrend (below 50-day). CERT momentum weakened further (1m -10.6%), not taken. Held APPN (86 @ 56.58, last 55.26) with the GTC stop at 52.50 confirmed and a time exit around 12-18. Journal updated with the cash rationale and re-entry conditions.
+- **2026-12-10** (6 steps, 0 order attempts, $0.01): 2026-12-10: No new orders. Breadth fell to 37.8% and SPY is in a downtrend (-5.8% vs 50-day, -2.5% today), below my 50% entry gate, so I declined the 5% sample-trade clause. Scanned 3-month leaders (KOD, NTSK, XERS, SNDQ, SMST); none is a clean setup in this tape. APPN held at 86 @ 56.58, last 54.77, with the GTC stop at 52.50 confirmed and a time exit around 12-18. Journal updated with the cash rationale and re-entry conditions (breadth >50% plus SPY recovering above its 50-day, and a candidate passing filters).
 
 ## Orders in the last 7 days
 

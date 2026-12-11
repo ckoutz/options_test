@@ -1,83 +1,83 @@
-# Last run: nightly (2026-12-10 11:11 UTC)
+# Last run: nightly (2026-12-11 12:22 UTC)
 ```
-  INCY   Call volume 5x+  (calls 5.09x, long-dated 14.39x, put/call drop 1.89x)
-  ING    Long-dated calls 5x+  (calls 1.41x, long-dated 7.37x, put/call drop 1.54x)
-  JKS    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 8.09x, long-dated 5.07x, put/call drop 8.08x)
-  JKS    Long-dated calls 5x+  (calls 8.09x, long-dated 5.07x, put/call drop 8.08x)
-  JKS    Call volume 5x+  (calls 8.09x, long-dated 5.07x, put/call drop 8.08x)
-  KOD    Long-dated calls 5x+  (calls 0.72x, long-dated 7.44x, put/call drop 3.15x)
-  KODK   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 212.77x, long-dated 10.22x, put/call drop 24.3x)
-  KODK   Long-dated calls 5x+  (calls 212.77x, long-dated 10.22x, put/call drop 24.3x)
-  KODK   Call volume 5x+  (calls 212.77x, long-dated 10.22x, put/call drop 24.3x)
-  LKQ    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 45.76x, long-dated 0.04x, put/call drop 44.25x)
-  LKQ    Call volume 5x+  (calls 45.76x, long-dated 0.04x, put/call drop 44.25x)
-  LPLA   Long-dated calls 5x+  (calls 3.4x, long-dated 29.4x, put/call drop 2.16x)
-  LX     Calls 3x+ and puts flat (put/call drop 3x+)  (calls 14.44x, long-dated 19.5x, put/call drop 10.0x)
-  LX     Long-dated calls 5x+  (calls 14.44x, long-dated 19.5x, put/call drop 10.0x)
-  LX     Call volume 5x+  (calls 14.44x, long-dated 19.5x, put/call drop 10.0x)
-  MBX    Call volume 5x+  (calls 13.4x, long-dated Nonex, put/call drop 0.22x)
-  MLTX   Long-dated calls 5x+  (calls 10.79x, long-dated 176.61x, put/call drop 2.05x)
-  MLTX   Call volume 5x+  (calls 10.79x, long-dated 176.61x, put/call drop 2.05x)
-  MNRO   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 15.38x, long-dated 19.93x, put/call drop 3.65x)
-  MNRO   Long-dated calls 5x+  (calls 15.38x, long-dated 19.93x, put/call drop 3.65x)
-  MNRO   Call volume 5x+  (calls 15.38x, long-dated 19.93x, put/call drop 3.65x)
-  MOD    Long-dated calls 5x+  (calls 21.15x, long-dated 71.89x, put/call drop 0.31x)
-  MOD    Call volume 5x+  (calls 21.15x, long-dated 71.89x, put/call drop 0.31x)
-  NEO    Long-dated calls 5x+  (calls 4.03x, long-dated 6.1x, put/call drop 2.75x)
-  OLMA   Long-dated calls 5x+  (calls 4.81x, long-dated 9.27x, put/call drop 1.47x)
-  PD     Long-dated calls 5x+  (calls 2.33x, long-dated 20.67x, put/call drop 2.98x)
-  PGY    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 3.35x, long-dated 5.98x, put/call drop 5.46x)
-  PGY    Long-dated calls 5x+  (calls 3.35x, long-dated 5.98x, put/call drop 5.46x)
-  PRCH   Long-dated calls 5x+  (calls 2.11x, long-dated 5.25x, put/call drop 1.81x)
-  PTCT   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 10.08x, long-dated 0.0x, put/call drop 4.01x)
-  PTCT   Call volume 5x+  (calls 10.08x, long-dated 0.0x, put/call drop 4.01x)
-  ROIV   Long-dated calls 5x+  (calls 2.67x, long-dated 30.48x, put/call drop 0.23x)
-  ROOT   Long-dated calls 5x+  (calls 2.81x, long-dated 8.72x, put/call drop 2.22x)
-  SATL   Long-dated calls 5x+  (calls 4.2x, long-dated 6.72x, put/call drop 0.14x)
-  SECZ   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 4.53x, long-dated 1.33x, put/call drop 4.71x)
-  SEI    Long-dated calls 5x+  (calls 0.99x, long-dated 6.45x, put/call drop 0.24x)
-  SG     Long-dated calls 5x+  (calls 13.71x, long-dated 97.02x, put/call drop 0.44x)
-  SG     Call volume 5x+  (calls 13.71x, long-dated 97.02x, put/call drop 0.44x)
-  SHOO   Long-dated calls 5x+  (calls 0.19x, long-dated 13.0x, put/call drop 2.51x)
-  SIG    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 5.07x, long-dated 8.94x, put/call drop 3.64x)
-  SIG    Long-dated calls 5x+  (calls 5.07x, long-dated 8.94x, put/call drop 3.64x)
-  SIG    Call volume 5x+  (calls 5.07x, long-dated 8.94x, put/call drop 3.64x)
-  SIRI   Long-dated calls 5x+  (calls 1.76x, long-dated 5.26x, put/call drop 1.09x)
-  SNY    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 10.1x, long-dated 1.03x, put/call drop 45.34x)
-  SNY    Call volume 5x+  (calls 10.1x, long-dated 1.03x, put/call drop 45.34x)
-  SOC    Long-dated calls 5x+  (calls 1.32x, long-dated 7.75x, put/call drop 1.93x)
-  SPG    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 34.47x, long-dated 0.72x, put/call drop 33.3x)
-  SPG    Call volume 5x+  (calls 34.47x, long-dated 0.72x, put/call drop 33.3x)
-  STDN   Long-dated calls 5x+  (calls 2.98x, long-dated 8.83x, put/call drop 0.49x)
-  STNG   Long-dated calls 5x+  (calls 2.86x, long-dated 62.92x, put/call drop 4.0x)
-  TMC    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 6.74x, long-dated 17.83x, put/call drop 14.2x)
-  TMC    Long-dated calls 5x+  (calls 6.74x, long-dated 17.83x, put/call drop 14.2x)
-  TMC    Call volume 5x+  (calls 6.74x, long-dated 17.83x, put/call drop 14.2x)
-  TNDM   Call volume 5x+  (calls 23.81x, long-dated 0.45x, put/call drop 0.1x)
-  TU     Long-dated calls 5x+  (calls 5.52x, long-dated 14.5x, put/call drop 1.82x)
-  TU     Call volume 5x+  (calls 5.52x, long-dated 14.5x, put/call drop 1.82x)
-  UAL    Long-dated calls 5x+  (calls 1.57x, long-dated 13.53x, put/call drop 0.55x)
-  UAMY   Long-dated calls 5x+  (calls 3.25x, long-dated 10.88x, put/call drop 2.7x)
-  UIS    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 4.91x, long-dated 2.76x, put/call drop 14.05x)
-  URBN   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 35.88x, long-dated 4.31x, put/call drop 12.76x)
-  URBN   Call volume 5x+  (calls 35.88x, long-dated 4.31x, put/call drop 12.76x)
-  VERA   Long-dated calls 5x+  (calls 2.57x, long-dated 10.31x, put/call drop 1.21x)
-  VERI   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 18.28x, long-dated 27.78x, put/call drop 8.7x)
-  VERI   Long-dated calls 5x+  (calls 18.28x, long-dated 27.78x, put/call drop 8.7x)
-  VERI   Call volume 5x+  (calls 18.28x, long-dated 27.78x, put/call drop 8.7x)
-  VIVO   Long-dated calls 5x+  (calls 4.34x, long-dated 10.42x, put/call drop 1.57x)
-  VKTX   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 4.41x, long-dated 2.74x, put/call drop 5.58x)
-  VSXY   Long-dated calls 5x+  (calls 2.66x, long-dated 15.56x, put/call drop 1.21x)
-  WAL    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 26.66x, long-dated 7.33x, put/call drop 14.19x)
-  WAL    Long-dated calls 5x+  (calls 26.66x, long-dated 7.33x, put/call drop 14.19x)
-  WAL    Call volume 5x+  (calls 26.66x, long-dated 7.33x, put/call drop 14.19x)
-  WEC    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 15.36x, long-dated 102.47x, put/call drop 5.04x)
-  WEC    Long-dated calls 5x+  (calls 15.36x, long-dated 102.47x, put/call drop 5.04x)
-  WEC    Call volume 5x+  (calls 15.36x, long-dated 102.47x, put/call drop 5.04x)
-  WRD    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 4.15x, long-dated 6.13x, put/call drop 8.22x)
-  WRD    Long-dated calls 5x+  (calls 4.15x, long-dated 6.13x, put/call drop 8.22x)
-  XENE   Call volume 5x+  (calls 8.76x, long-dated 0.0x, put/call drop 0.14x)
-  XPO    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 7.82x, long-dated 0.42x, put/call drop 9.8x)
-  XPO    Call volume 5x+  (calls 7.82x, long-dated 0.42x, put/call drop 9.8x)
-  ZVRA   Long-dated calls 5x+  (calls 1.73x, long-dated 6.28x, put/call drop 2.74x)
+  TU     Long-dated calls 5x+  (calls 6.55x, long-dated 5.07x, put/call drop 0.5x)
+  TU     Call volume 5x+  (calls 6.55x, long-dated 5.07x, put/call drop 0.5x)
+  TXG    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 3.47x, long-dated 12.58x, put/call drop 12.81x)
+  TXG    Long-dated calls 5x+  (calls 3.47x, long-dated 12.58x, put/call drop 12.81x)
+  UMC    Long-dated calls 5x+  (calls 1.4x, long-dated 5.76x, put/call drop 0.27x)
+  UNFI   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 18.55x, long-dated 49.44x, put/call drop 5.7x)
+  UNFI   Long-dated calls 5x+  (calls 18.55x, long-dated 49.44x, put/call drop 5.7x)
+  UNFI   Call volume 5x+  (calls 18.55x, long-dated 49.44x, put/call drop 5.7x)
+  VKTX   Long-dated calls 5x+  (calls 7.61x, long-dated 5.22x, put/call drop 1.5x)
+  VKTX   Call volume 5x+  (calls 7.61x, long-dated 5.22x, put/call drop 1.5x)
+  VNDA   Long-dated calls 5x+  (calls 78.47x, long-dated 566.52x, put/call drop 0.43x)
+  VNDA   Call volume 5x+  (calls 78.47x, long-dated 566.52x, put/call drop 0.43x)
+  VNET   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 19.35x, long-dated 48.75x, put/call drop 10.5x)
+  VNET   Long-dated calls 5x+  (calls 19.35x, long-dated 48.75x, put/call drop 10.5x)
+  VNET   Call volume 5x+  (calls 19.35x, long-dated 48.75x, put/call drop 10.5x)
+  VRSK   Calls 3x+ and puts flat (put/call drop 3x+)  (calls 15.47x, long-dated 0.43x, put/call drop 9.11x)
+  VRSK   Call volume 5x+  (calls 15.47x, long-dated 0.43x, put/call drop 9.11x)
+  VSXY   Long-dated calls 5x+  (calls 2.1x, long-dated 15.17x, put/call drop 0.26x)
+  VYGR   Long-dated calls 5x+  (calls 5.67x, long-dated 6.94x, put/call drop 1.41x)
+  VYGR   Call volume 5x+  (calls 5.67x, long-dated 6.94x, put/call drop 1.41x)
+  WEC    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 7.25x, long-dated 7.67x, put/call drop 4.44x)
+  WEC    Long-dated calls 5x+  (calls 7.25x, long-dated 7.67x, put/call drop 4.44x)
+  WEC    Call volume 5x+  (calls 7.25x, long-dated 7.67x, put/call drop 4.44x)
+  WMB    Calls 3x+ and puts flat (put/call drop 3x+)  (calls 6.67x, long-dated 1.11x, put/call drop 7.56x)
+  WMB    Call volume 5x+  (calls 6.67x, long-dated 1.11x, put/call drop 7.56x)
+  WSM    Long-dated calls 5x+  (calls 1.06x, long-dated 5.11x, put/call drop 0.32x)
+  ZYME   Call volume 5x+  (calls 10.14x, long-dated 1.73x, put/call drop 2.4x)
+Daily data: local copy updated with 1,680 rows from the database.
+
+=== Big move = up 15%+ within 10 sessions (400,113 ticker-days with outcomes, 778 tickers) ===
+Baseline: 16.9% of all days are followed by a big move; median 10-session return -0.11%. Halves split at 2025-08-26.
+
+rule                                              fired  hit %  lift   1st   2nd  drop median ret
+Any day (baseline)                               400113   16.9   1.0   1.0   1.0   1.0      -0.11
+Put/call drop 3x+                                 60507   15.6  0.92  0.93  0.92  0.91      -0.02
+Put/call drop 5x+                                 35378   15.2   0.9  0.92  0.88  0.89      +0.00
+Call volume 3x+                                   54223   18.4  1.09  1.11  1.08  1.04      -0.19
+Call volume 5x+                                   28619   18.6   1.1  1.13  1.09  1.04      -0.18
+Long-dated calls 3x+                              66202   17.6  1.04  1.04  1.05  0.99      -0.03
+Long-dated calls 5x+                              37671   17.6  1.04  1.04  1.05  0.98      +0.00
+Medium-dated calls 3x+                            71415   18.1  1.07  1.09  1.06  1.02      -0.13
+Short-dated calls 3x+                             59995   17.5  1.03   1.1  0.98  0.96      +0.22
+Out-of-the-money calls 3x+                        63411   17.5  1.04  1.05  1.03  0.98      -0.06
+Short out-of-the-money calls 3x+                  50762   18.3  1.09  1.16  1.02  1.05      +0.03
+Calls 3x+ while price quiet                       15804    9.3  0.55  0.55  0.56   0.6      -0.11
+Long-dated 3x+ while price quiet                  20244    8.8  0.52   0.5  0.55  0.59      -0.04
+Calls outpacing shares 2x+                        58998   15.9  0.94  0.92  0.96  0.93      -0.16
+Calls outpacing shares 3x+                        32440   15.3  0.91  0.89  0.93   0.9      -0.13
+Stealth: calls 3x+, shares normal, price quiet    12006    8.5   0.5  0.48  0.54  0.57      -0.13
+Calls 3x+ and puts flat (put/call drop 3x+)       20789   15.0  0.89  0.87   0.9  0.88      -0.11
+Momentum: calls 3x+ after 10%+ week               13987   28.4  1.68  1.75  1.62  1.48      -0.44
+
+=== Big move = up 30%+ within 10 sessions (400,113 ticker-days with outcomes, 778 tickers) ===
+Baseline: 5.2% of all days are followed by a big move; median 10-session return -0.11%. Halves split at 2025-08-26.
+
+rule                                              fired  hit %  lift   1st   2nd  drop median ret
+Any day (baseline)                               400113    5.2   1.0   1.0   1.0   1.0      -0.11
+Put/call drop 3x+                                 60507    4.7   0.9   0.9   0.9  0.82      -0.02
+Put/call drop 5x+                                 35378    4.3  0.83  0.87  0.78  0.76      +0.00
+Call volume 3x+                                   54223    6.7  1.28  1.33  1.24  1.11      -0.19
+Call volume 5x+                                   28619    7.0  1.34  1.39  1.28  1.12      -0.18
+Long-dated calls 3x+                              66202    5.9  1.13  1.16   1.1  0.99      -0.03
+Long-dated calls 5x+                              37671    6.1  1.17   1.2  1.13  0.98      +0.00
+Medium-dated calls 3x+                            71415    6.4  1.21  1.24  1.19  1.07      -0.13
+Short-dated calls 3x+                             59995    5.9  1.13   1.2  1.06  0.99      +0.22
+Out-of-the-money calls 3x+                        63411    6.2  1.18  1.23  1.12  1.02      -0.06
+Short out-of-the-money calls 3x+                  50762    6.1  1.17  1.25  1.08  1.12      +0.03
+Calls 3x+ while price quiet                       15804    2.4  0.46  0.45  0.48  0.48      -0.11
+Long-dated 3x+ while price quiet                  20244    2.3  0.44  0.43  0.45  0.43      -0.04
+Calls outpacing shares 2x+                        58998    5.2  0.99  0.98   1.0   0.9      -0.16
+Calls outpacing shares 3x+                        32440    5.0  0.95  0.94  0.96  0.85      -0.13
+Stealth: calls 3x+, shares normal, price quiet    12006    2.2  0.41  0.38  0.45  0.43      -0.13
+Calls 3x+ and puts flat (put/call drop 3x+)       20789    4.7  0.89  0.87  0.91  0.79      -0.11
+Momentum: calls 3x+ after 10%+ week               13987   12.4  2.37  2.51  2.21   1.9      -0.44
+
+Flags since 2026-10-27: 4097 written.
+
+lift = how many times more often a big rally follows the signal than an average day;
+1st/2nd = the same lift in each half of the data; drop = lift for a big DROP instead.
+A real directional signal has rally lift above 1 in both halves AND drop lift near or below 1.
 ```

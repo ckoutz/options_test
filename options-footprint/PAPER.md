@@ -1,4 +1,4 @@
-# Paper traders (2026-12-12 18:07 UTC)
+# Paper traders (2026-12-15 23:00 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,712 | -3.29% | -9.36% | 100% | 0 | 9 | 1 | 3 | 0.44 |
-| 2 | 97,313 | -2.69% | -9.36% | 90% | 2 | 19 | 4 | 2 | 0.63 |
-| 3 | 98,136 | -1.86% | -9.36% | 95% | 1 | 26 | 12 | 2 | 0.63 |
+| 1 | 96,712 | -3.29% | -11.51% | 100% | 0 | 9 | 1 | 2 | 0.45 |
+| 2 | 97,181 | -2.82% | -11.51% | 90% | 2 | 19 | 4 | 2 | 0.64 |
+| 3 | 98,094 | -1.91% | -11.51% | 95% | 1 | 26 | 12 | 2 | 0.64 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,21 +26,21 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-12-10** (3 steps, 0 order attempts, $0.00): 2026-12-10: No orders. Account flat at $96,712.20 (100% cash), reconciled. SPY 706.89 is 2.9% below its 20-day average with a negative 20-session return (-5.7%), so the S1 market gate stays closed and the tape weakened today. ACN (239.81) shows earnings on 12-17 (notes said 12-16), inside any holding window, and it is not entered. Journal updated with the waiting reason, re-entry conditions and the corrected earnings date.
 - **2026-12-11** (3 steps, 0 order attempts, $0.00): 2026-12-11 (Fri): No orders. Account flat at $96,712.20, 100% cash, reconciled with journal. SPY 708.25 is 2.4% below its 20-day average with a negative 20-day return, so the S1 market gate stays closed despite a +0.7% day. ACN (238.92) reports 12-17 before open, inside any holding window, so not entered. Journal updated with the waiting reason and re-entry conditions.
 - **2026-12-12** (3 steps, 0 order attempts, $0.00): 2026-12-12 (Sat, no session): No orders. Account flat at $96,712.20, 100% cash, reconciled. SPY 705.29 is 2.8% below its 20-day average with a negative 20-day return, so the S1 market gate stays closed. ACN (238.93) reports 12-17, inside any holding window, so not entered. Journal corrected: the 12-11 SPY figure in my notes (708.25) does not match the tool's 705.29. Waiting conditions unchanged.
+- **2026-12-15** (3 steps, 0 order attempts, $0.00): 2026-12-15: No orders. Account flat at $96,712.20 (100% cash). SPY 688.57 is 4.3% below its 20-day average and down 8.7% over 20 sessions, so the market gate stays closed. ACN (227.78) is 3.8% below its MA20 with earnings on 12-17, so not entered. Closed experiment E1010-1-66ad as inconclusive (zero trades opened). Journal updated with the waiting reason and re-entry conditions.
 
 ### Agent 2
 
-- **2026-12-10** (3 steps, 0 order attempts, $0.00): 12/10: No new orders. SPY fell 2.5% on the day to 706.89, now 2.9% below its 20-day average, so the market gate stays closed. Holding VCEL (79 sh, -1.5%) and UPBD (165 sh, +8.5%), both with GTC stops (55.5 and 26.0) and no earnings in the window. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
 - **2026-12-11** (3 steps, 0 order attempts, $0.00): 12/11: No new orders. SPY is 2.4% below its 20-day average, so the market gate stays closed. Holding VCEL (79 sh, +2.0%) and UPBD (165 sh, +11.6%), with GTC stops at 55.5 and 26.0. Neither has earnings in the window. UPBD is 12.6% above its 20d, under the 20% trim trigger. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
 - **2026-12-12** (3 steps, 0 order attempts, $0.00): 12/12: No new orders. SPY closed 705.29, 2.8% below its 20-day average, so the market gate stays closed. Holding VCEL (79 sh, +1.8%) and UPBD (165 sh, +12.6%), both with GTC stops (55.5 and 26.0). Neither has an earnings report in the window (calendar clear through 2027-01-11). UPBD is 13.5% above its 20d, under the 20% trim trigger. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
+- **2026-12-15** (3 steps, 0 order attempts, $0.00): 12/15: No new orders. SPY closed 688.57, 4.3% below its 20-day average, so the market gate stays closed. Holding VCEL (79 sh, +1.8%) and UPBD (165 sh, +9.7%), both with GTC stops (55.5 and 26.0). Neither has an earnings report in the window. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
 
 ### Agent 3
 
-- **2026-12-10** (6 steps, 0 order attempts, $0.01): 2026-12-10: No new orders. Breadth fell to 37.8% and SPY is in a downtrend (-5.8% vs 50-day, -2.5% today), below my 50% entry gate, so I declined the 5% sample-trade clause. Scanned 3-month leaders (KOD, NTSK, XERS, SNDQ, SMST); none is a clean setup in this tape. APPN held at 86 @ 56.58, last 54.77, with the GTC stop at 52.50 confirmed and a time exit around 12-18. Journal updated with the cash rationale and re-entry conditions (breadth >50% plus SPY recovering above its 50-day, and a candidate passing filters).
 - **2026-12-11** (3 steps, 0 order attempts, $0.00): 2026-12-11: No new orders. SPY +0.7% today but still 5.4% below its 50-day, breadth 36.1%, so the 50% entry gate stays closed. Today's 1-month leaders are leveraged/inverse products and volatility bursts (BNAI, MSTZ, SBIT, BTCZ, NBIZ, IREZ), none a clean setup. APPN held at 86 @ 56.58, last 54.74, with the GTC stop at 52.50 confirmed and a time exit around 12-18. Journal updated with the cash rationale, re-entry conditions, and an exclusion of inverse/leveraged products from momentum screens.
 - **2026-12-12** (3 steps, 0 order attempts, $0.00): 2026-12-12 (Saturday, no session): No new orders. APPN held at 86 @ 56.58 (last 55.09) with GTC stop at 52.50 confirmed; no earnings in the next 30 sessions; time exit around 12-18. SPY still in a downtrend (5.8% below 50-day) and breadth below my 50% gate, so no entries. Journal updated with cash rationale and re-entry conditions.
+- **2026-12-15** (3 steps, 0 order attempts, $0.00): 2026-12-15: No new orders. SPY down 1.3% today, 7.7% below its 50-day, market breadth 29.4%, so the 50% entry gate stays closed. APPN held at 86 @ 56.58 (last 54.67) with the GTC stop at 52.50 still open; no earnings in the next 30 sessions; time exit around 12-18. Journal updated with cash rationale and re-entry conditions.
 
 ## Orders in the last 7 days
 
@@ -59,4 +59,3 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 - agent 3 **EXP2 large-cap news-gap overreaction fade** (E1010-3-7d1b): Large liquid stocks (dollar volume >= $500M) that fall 8%+ in one session on non-fundamental or sector-spillover news, while still above their 200-day trend, recover part of the drop over the next 10  Expect: Modest bounce of 1-3% on average, but high variance; I expect it to be roughly a coin flip, and I will judge it honestly against random twins.. Judge by 2026-11-09.
 - agent 2 **H52-stock: near 52-week high, above 50d, long 20 sessions** (E1010-2-615b): Stocks trading within 5% of their 52-week high with a rising 50-day average (George and Hwang 2004 style anchoring effect) keep outperforming random stocks over the next 20 sessions, and this holds wh Expect: Median 20-session stock return modestly above the random-stock benchmark, about +0.5 to +1.5%. Expect a small edge, with wide dispersion. Not large.. Judge by 2026-11-09.
 - agent 3 **EXP1 stock momentum-quality, 10-session hold** (E1010-3-8b83): Liquid stocks (dollar volume >= $200M) that are near their 52-week high, above both 20- and 50-day averages, and in the top decile of 3-month return keep outperforming over the next 10 sessions, beati Expect: Average excess return of about +1% over 10 sessions vs random liquid stocks, hit rate modestly above 50%. Cost is low (no options), so a small edge ca. Judge by 2026-11-09.
-- agent 1 **STMOM-shares-10d** (E1010-1-66ad): Liquid large-cap stocks in the top of the 1-month return ranking, with price above the 50-day average, keep drifting up over the next 10 sessions (short-term momentum for high-turnover names, Medhat a Expect: Gross +0.5% to +1% over 10 sessions, about 52-55% winners. Median near zero or slightly positive. Beating random-twin shares by a small margin; if not. Judge by 2026-12-15.

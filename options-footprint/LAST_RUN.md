@@ -1,29 +1,16 @@
-# Last run: nightly (2026-12-15 16:50 UTC)
+# Last run: nightly (2026-12-16 09:56 UTC)
 ```
 Warning: Alpaca did not flag any assets as options-enabled; scanning all major-exchange stocks.
 Storage: postgres
-Daily data: local copy updated with 1,572 rows from the database.
-Scanned 6843 tickers: 24 moves of 15%+, 8 new events added (0 over 200% kept but flagged for review).
-events: 5754 already filled, 8 to fill.
-events: BRVE 1/1 filled (1/8 overall)
-events: BYND 1/1 filled (2/8 overall)
-events: DMRA 1/1 filled (3/8 overall)
-events: IQMX 1/1 filled (4/8 overall)
-events: ORKA 1/1 filled (5/8 overall)
-events: PLAY 1/1 filled (6/8 overall)
-events: RLAY 1/1 filled (7/8 overall)
-events: STDN 1/1 filled (8/8 overall)
-control: 11458 already filled, 10 to fill.
-control: BRVE 1/1 filled (1/10 overall)
-control: DMRA 2/2 filled (3/10 overall)
-control: ORKA 2/2 filled (5/10 overall)
-control: PLAY 2/2 filled (7/10 overall)
-control: RLAY 2/2 filled (9/10 overall)
-control: STDN 1/1 filled (10/10 overall)
-11468 control dates on file (10 new).
-Features: 18 computed, 17212 already on file.
+Scanned 6841 tickers: 22 moves of 15%+, 0 new events added (0 over 200% kept but flagged for review).
+events: 5762 already filled, 0 to fill.
 Daily data: local copy updated with 2,469 rows from the database.
-Flags refreshed since 2026-10-31: 3888 total, 39 on 2026-12-15.
+control: 11468 already filled, 1 to fill.
+control: STDN 1/1 filled (1/1 overall)
+11469 control dates on file (1 new).
+Features: 1 computed, 17230 already on file.
+Daily data: local copy updated with 848 rows from the database.
+Flags refreshed since 2026-11-01: 3888 total, 39 on 2026-12-15.
   ABSI   Long-dated calls 5x+  (calls 7.12x, long-dated 50.76x, put/call drop 2.55x)
   ABSI   Call volume 5x+  (calls 7.12x, long-dated 50.76x, put/call drop 2.55x)
   AMBA   Long-dated calls 5x+  (calls 2.87x, long-dated 21.46x, put/call drop 6.4x)

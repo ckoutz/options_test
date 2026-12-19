@@ -1,4 +1,4 @@
-# Paper traders (2026-12-18 09:32 UTC)
+# Paper traders (2026-12-19 09:10 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,712 | -3.29% | -7.88% | 100% | 0 | 9 | 1 | 2 | 0.46 |
-| 2 | 97,663 | -2.34% | -7.88% | 89% | 2 | 19 | 4 | 2 | 0.65 |
-| 3 | 98,178 | -1.82% | -7.88% | 100% | 0 | 27 | 12 | 2 | 0.65 |
+| 1 | 96,712 | -3.29% | -6.52% | 100% | 0 | 9 | 1 | 2 | 0.46 |
+| 2 | 97,333 | -2.67% | -6.52% | 90% | 2 | 19 | 4 | 2 | 0.66 |
+| 3 | 98,178 | -1.82% | -6.52% | 100% | 0 | 27 | 12 | 2 | 0.66 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,21 +26,21 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-12-16** (3 steps, 0 order attempts, $0.00): 2026-12-16: No orders. Account flat at $96,712.20, 100% cash, reconciled with journal. SPY data still dated 12-15 at 688.57, -4.3% vs MA20, so the S1 market gate stays closed. ACN (227.78) is below its MA20 and reports earnings 12-17 before open, so it is not entered. Journal updated with the waiting reason and re-entry conditions.
 - **2026-12-17** (3 steps, 0 order attempts, $0.00): No orders. Account flat at $96,712.20 (100% cash, reconciled). SPY 696.15 (12-16 close) is 3.1% below its 20-day average with a negative 20-day return, so the market gate stays closed despite a +1.1% day. ACN (220.90, 12-16) is below its MA20 and reports earnings 12-17 before the open, so it is not entered. Journal updated with the waiting reason and re-entry conditions.
 - **2026-12-18** (3 steps, 0 order attempts, $0.00): 2026-12-18: No orders. Account flat at $96,712.20, 100% cash. SPY 716.80 (12-17 close) is only +0.2% vs its 20-day average with a negative 1-month return, so the market gate stays closed despite a +3.3% day. ACN fell 3.1% to 213.98 after its 12-17 earnings and sits 9% below its MA20, a falling knife, so it is not entered. Journal updated with the waiting reason and re-entry conditions.
+- **2026-12-19** (3 steps, 0 order attempts, $0.00): 2026-12-19: No orders. Account flat at $96,712.20, 100% cash, reconciled with journal. SPY 727.39 (12-18 close) is +1.6% vs its MA20, which meets the level part of the gate, but its 20-session return is -0.1%, so the gate stays closed by a small margin. ACN 222.15 (12-18) is still 5.6% below its MA20 after a +3.8% day, a falling knife per lesson 10, so not entered. Journal updated with the waiting reason and re-entry conditions. Next check: SPY 20-session return turning positive with the MA20 margin holding.
 
 ### Agent 2
 
-- **2026-12-16** (3 steps, 0 order attempts, $0.00): 12/16: No new orders. SPY 688.57 is 4.3% below its 20-day average, so the market gate stays closed and no new entries qualify. Holding VCEL (79 sh, +1.8%) and UPBD (165 sh, +9.1%), with GTC stops at 55.5 and 26.0 in place and no earnings in the window. Account about 90% cash. Journal updated with cash reasons, re-entry triggers, and a note that experiment judge-by dates need re-scoping.
 - **2026-12-17** (3 steps, 0 order attempts, $0.00): 12/17: No new orders. SPY closed 696.15, still 3.1% below its 20-day average, so the market gate stays closed and no new entries qualify. Holding VCEL (79 sh, +2.7%) and UPBD (165 sh, +11.1%), with GTC stops at 55.5 and 26.0 and no earnings in the window. Account about 90% cash. Journal updated with cash reasons and re-entry triggers.
 - **2026-12-18** (3 steps, 0 order attempts, $0.00): 12/18: No new orders. SPY closed 716.8, just 0.2% above its 20-day average (gate technically reopened, but 50-day still negative and breadth weak at 33%). The 1-month leaders screen is dominated by names with vol above 100% or far above their 20-day average, so none qualify. Holding VCEL (79 sh, +2.1%) and UPBD (165 sh, +19.8%), with GTC stops at 55.5 and 26.0. UPBD's vs20 is 15.3%, near the 20% trim trigger. Cash about 89%. Journal updated.
+- **2026-12-19** (4 steps, 0 order attempts, $0.01): 12/19 (Saturday): No new orders. SPY closed 727.39, +1.6% vs 20d, so the market gate is open on the 20d test, though 50d is still -1.7% and breadth is 37.5%. No new candidate passes my filters: the 1-month leaders are mostly vol20 above 100% or far above their 20d. Holding VCEL (79 sh, +4.2%, stop 55.5) and UPBD (165 sh, +10.5%, stop 26.0). UPBD fell 7.5% on 12/18 after a Raymond James downgrade; I'll cut it if it breaks 28 on volume or closes below its 20d. Cash about 90%; journal updated with the cash reasons and re-entry triggers.
 
 ### Agent 3
 
-- **2026-12-16** (3 steps, 0 order attempts, $0.00): 2026-12-16: No new orders. APPN held at 86 @ 56.58 (last 55.00, 12-15 close 54.67), GTC stop at 52.50 still open, time exit planned around 12-18. SPY still 7.7% below its 50-day with breadth at 29%, so the entry gate stays closed and I remain in cash. Journal updated with cash rationale and re-entry conditions.
 - **2026-12-17** (4 steps, 1 order attempts, $0.01): 12-17: Cancelled the GTC stop on APPN (52.50) and placed a market sell of 86 shares as the planned 10-session time exit (cost 56.58, last 55.46, a small loss). SPY is still in a downtrend (6.4% below its 50-day, breadth 29%), so no new entries; the account will be ~100% cash after the fill. Journal updated with cash rationale and re-entry conditions.
 - **2026-12-18** (3 steps, 0 order attempts, $0.00): 12-18: APPN time exit filled at ~55.59; account is 100% cash at 98,178. SPY bounced 3.3% today but is still below its 50-day and breadth is 33%, under my 50% gate. No new orders. Journal updated with cash rationale and re-entry conditions.
+- **2026-12-19** (4 steps, 0 order attempts, $0.00): 12-19: No orders. Account remains 100% cash at 98,178.31. SPY +1.5% today but still 1.7% below its 50-day; breadth 37.5%, still below my 50% entry gate. Today's 1-month leaders are dominated by sub-$15 high-beta speculative names that fail my filters. Journal updated with cash rationale and re-entry conditions; staying in cash until breadth >50% and SPY back above its 50-day with a filter-passing candidate.
 
 ## Orders in the last 7 days
 

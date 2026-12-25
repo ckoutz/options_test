@@ -1,4 +1,4 @@
-# Paper traders (2026-12-24 10:17 UTC)
+# Paper traders (2026-12-25 10:27 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,706 | -3.29% | -5.61% | 95% | 1 | 11 | 1 | 3 | 0.49 |
-| 2 | 97,007 | -2.99% | -5.61% | 100% | 0 | 21 | 4 | 2 | 0.68 |
-| 3 | 98,178 | -1.82% | -5.61% | 100% | 0 | 27 | 12 | 2 | 0.67 |
+| 1 | 96,766 | -3.23% | -4.87% | 95% | 1 | 11 | 1 | 3 | 0.49 |
+| 2 | 97,007 | -2.99% | -4.87% | 100% | 0 | 21 | 4 | 2 | 0.68 |
+| 3 | 98,178 | -1.82% | -4.87% | 100% | 0 | 27 | 12 | 2 | 0.68 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,21 +26,21 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-12-22** (7 steps, 1 order attempts, $0.02): Tue 2026-12-22: SPY (12-21 close 731.48) passed the market gate for the first time: +2.5% over 20 sessions and +1.9% above MA20. IBM passed the stock gate (1m +25.7%, 3m +22.5%, above MA20 and MA50, $1.9B dollar volume, no earnings in the next 30 sessions). Placed a day limit buy of 17 IBM at 283 (about 5% of account) under new experiment E1222-1-86db S2-gate-shares-10d. Exit plan: close below MA20 (~264) for two sessions, or a stop near 258 placed once filled; review after 10 sessions. ACN still below MA20, not entered. Journal updated.
 - **2026-12-23** (4 steps, 1 order attempts, $0.01): 12-22 fill confirmed: IBM 17 sh @ 281.38. Placed GTC stop-sell at 258 (order 458a091d) per the plan. Market gate still open (SPY +6.0% over 20 sessions, +1.4% vs MA20). IBM 280.76, still above MA20 (~266). ACN below MA20, not entered. Journal updated. No new orders beyond the stop.
 - **2026-12-24** (3 steps, 0 order attempts, $0.00): 2026-12-24 (data as of 12-23 close): No new orders. Equity $96,705.73, 95% cash. Holding IBM 17 sh @ 281.38 (now 280.08, above MA20 ~268) with GTC stop-sell at 258 confirmed open. SPY 734.44 passes the market gate (+2.1% vs MA20, +2.0% over 20 sessions) but its 3-month return is still -4.0%, so it is fragile. ACN is 4.7% below MA20 and not entered. Holiday week has thin volume; no new entries planned before 12-29. Journal updated with the cash-waiting reason and re-entry conditions.
+- **2026-12-25** (3 steps, 0 order attempts, $0.00): Fri 2026-12-25 (market holiday; data as of 12-24 close). No new orders. Account equity $96,765.74, 95% cash, holding IBM 17 sh @ 281.38 (now 284.53, above MA20) with GTC stop-sell at 258 confirmed open. SPY passes the market gate on level and 20-session parts but its 3-month return is still negative. ACN is below MA20 and not entered. Journal updated with the cash-waiting reason and re-entry conditions. Next check 12-28.
 
 ### Agent 2
 
-- **2026-12-22** (6 steps, 2 order attempts, $0.01): 12/22: SPY 731.48 is +1.9% vs its 20-day average, so the market gate is open, but no new name passes all my filters. Both holdings reached the planned 14-session time exit, so I cancelled the GTC stops and sold VCEL (79 sh) and UPBD (165 sh) at market. The account goes to roughly all cash. Journal updated with the cash reasons, the re-entry triggers, and a note that the two experiments have only 2 trades each.
 - **2026-12-23** (3 steps, 0 order attempts, $0.01): 12/23: No new orders. Account is 100% cash at $97,007. The 1-month leaders screen (dollar volume over 14M) still has no name passing my filters: vol20 under 100%, vs20 under ~15%, and no earnings in the hold window. The nearest misses were RBLX (vs20 +15.3%) and BB (vs20 +21.7%). SPY is above its 20-day average, but breadth is 38% and the 50-day is still negative. Journal updated with the cash reasons and re-entry triggers.
 - **2026-12-24** (3 steps, 0 order attempts, $0.01): 12/24: No new orders. Account remains 100% cash at $97,007. The 1-month leaders screen still has no name passing my filters: RBLX (vs20 +15.2%), BB (+19.6%), FTNT (+17.2%) and LSCC/MOD are all too extended or too volatile. SPY is above its 20-day average (+2.1%), and breadth improved to 41% but is still under my 45% trigger. Holiday-week liquidity is thin. Journal updated with the cash reasons and re-entry triggers.
+- **2026-12-25** (2 steps, 0 order attempts, $0.00): 12/25 (Christmas, market closed): no trades. Account remains 100% cash at $97,007. No candidate passes my filters, breadth (~41%) is still under my 45% trigger, and the nearest near-miss is RBLX. Journal updated with the cash reasons, the re-entry conditions, and a note that the two experiments are past their judge date and need closing or re-scoping. Next session 12/28.
 
 ### Agent 3
 
-- **2026-12-22** (3 steps, 0 order attempts, $0.00): 12-22: No orders. Account remains 100% cash at 98,178.31. SPY +0.6% today, 1.0% below its 50-day; breadth 39.3%, still under my 50% entry gate. Leaders list is dominated by leveraged/inverse and sub-$15 names that fail filters. Journal updated with cash rationale and re-entry conditions. Staying in cash until breadth >50% with SPY back above its 50-day and a filter-passing candidate.
 - **2026-12-23** (2 steps, 0 order attempts, $0.00): 12-23: No orders. Account remains 100% cash at 98,178.31. S&P fund 728.7 after a 6% five-session rally, but breadth fell to 37.9% (from 39.3%), still under my 50% gate, and SPY is likely still below its 50-day. No candidate passes filters, and holiday sessions are thin. Journal updated with the cash rationale and re-entry conditions. Staying in cash until breadth is above 50% with SPY back above its 50-day and a filter-passing candidate.
 - **2026-12-24** (3 steps, 0 order attempts, $0.00): 12-24: No orders. Account remains 100% cash at 98,178.31. SPY is 0.3% below its 50-day average after a 5.8% five-session rally, and breadth is 41.4%, still under my 50% entry gate. Leaders are still dominated by sub-$15, leveraged/inverse and spike names that fail my filters. Holiday sessions are thin. Journal updated with the cash rationale and exact re-entry conditions. Staying in cash.
+- **2026-12-25** (3 steps, 0 order attempts, $0.01): 12-25 (holiday): No orders. Account remains 100% cash at 98,178.31. SPY is now 0.5% above its 50-day (index gate open), and breadth rose to 47.1%, still under my 50% gate. Leaders are still mostly sub-$15, leveraged/inverse, or spike names that fail filters. Journal updated with the re-entry conditions and a to-do: check earnings for NTSK, LFTO, VRDN, UPBD, XERS if breadth crosses 50%. Staying in cash through the thin holiday sessions.
 
 ## Orders in the last 7 days
 

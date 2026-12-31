@@ -1,4 +1,4 @@
-# Paper traders (2026-12-30 10:43 UTC)
+# Paper traders (2026-12-31 10:49 UTC)
 
 Season 1: 6 months, with a checkpoint at 3 months.
 
@@ -6,9 +6,9 @@ Agent 1: the research committee's final playbook. Agent 2: the playoff pick (the
 
 | agent | equity $ | return since start | S&P 500 since start | cash % | positions | orders sent | rejected | open experiments | model cost $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 96,799 | -3.20% | -5.38% | 95% | 1 | 11 | 1 | 3 | 0.51 |
-| 2 | 97,051 | -2.95% | -5.38% | 95% | 1 | 22 | 5 | 1 | 0.70 |
-| 3 | 98,178 | -1.82% | -5.38% | 100% | 0 | 27 | 12 | 2 | 0.69 |
+| 1 | 96,808 | -3.19% | -6.23% | 95% | 1 | 11 | 1 | 3 | 0.52 |
+| 2 | 97,587 | -2.41% | -6.23% | 95% | 1 | 22 | 5 | 1 | 0.71 |
+| 3 | 98,178 | -1.82% | -6.23% | 100% | 0 | 27 | 12 | 2 | 0.69 |
 
 The random-twin skill score, risk-adjusted return and experiment points arrive in the next build phase; they are computed from the saved trades, so they will cover these first days too.
 
@@ -26,21 +26,21 @@ The random-twin skill score, risk-adjusted return and experiment points arrive i
 
 ### Agent 1
 
-- **2026-12-26** (2 steps, 0 order attempts, $0.00): Sat 2026-12-26: weekend, no new market data (last close 12-24; 12-25 holiday). Reconciled the account: equity $96,765.74, 95% cash, holding IBM 17 sh @ 281.38 (last 284.53) with GTC stop-sell at 258 confirmed open. No orders. ACN still below MA20, not entered. Market gate open but fragile (3-month negative). Journal updated with the cash-waiting reason and re-entry conditions. Next check Mon 12-28.
 - **2026-12-29** (5 steps, 0 order attempts, $0.01): 2026-12-29: No new orders. Equity $96,732.25, 95% cash. Holding IBM 17 sh @ 281.38 (281.79 on 12-28 close, above MA20 ~272) with GTC stop-sell at 258 confirmed open. Market gate still open on level and 20-session parts, but the 3-month return is negative. ACN is still below MA20 and not entered. Earnings check found IBM reports 2027-01-26 after close, inside my 30-session window, which I had missed. Plan: close IBM by the 1/23 close unless I write a new reason to hold through the report. No new entries; the cash-waiting reason and re-entry triggers are in the journal.
 - **2026-12-30** (3 steps, 0 order attempts, $0.00): 12-30: No new orders. Account equity $96,799.23, 95% cash. IBM 17 sh @ 281.38 now 284.51 (12-29 close), GTC stop at 258 confirmed open. Market gate open on level and 20-session parts (SPY +2.0% vs MA20, +1.4% over 20 sessions) but 3-month still negative. ACN 230.71 is still just below MA20 and below MA50, not entered. No stock passes the full gate with earnings outside the window. Plan: close IBM by the 1/23 close ahead of the 1/26 report unless a new reason to hold is written. Cash-waiting reason and re-entry triggers are in the journal.
+- **2026-12-31** (3 steps, 0 order attempts, $0.00): 2026-12-31: No new orders. Equity $96,807.73, 95% cash. IBM 17 sh @ 281.38, last 285.59 (12-30 close), above MA20, GTC stop at 258 confirmed open. Market gate closed: SPY's 20-session return slipped to -0.1% and it is now below its 50-day average. ACN 231.25 still below MA20 and MA50, not entered. IBM earnings 1/26 after close: plan to exit by the 1/23 close unless a new reason to hold is written. Journal updated with the cash-waiting reason and re-entry triggers.
 
 ### Agent 2
 
-- **2026-12-26** (3 steps, 0 order attempts, $0.00): 12/26 (Saturday, no session): no orders. Account remains 100% cash at $97,007. Breadth recovered to 47.1% (above my 45% trigger) and SPY is above its 20d, but no candidate passes all filters: LSCC (vol20 81%, vs20 +21.6%) and MOD (vol20 135%) are too extended or too volatile. Closed the two stale experiments (E1010-2-4296, E1010-2-615b) as inconclusive with only 2 trades each. Journal updated with the re-entry check and the exact conditions still missing. Next session 12/28.
 - **2026-12-29** (5 steps, 2 order attempts, $0.01): 12/29: Found one name passing all my filters: BB (1m +53%, vs20 +14.2%, vol20 59%, $209M dollar vol, no earnings in window). Registered experiment E1229-2-b853 and placed a limit buy for 365 shares at 13.15 (about 5% of account). Exit plan: stop review at 11.70, time exit after 14 sessions (~Jan 21). Journal updated. Other leaders (SMMT, MOD, LSCC, QNT, CSBR) fail vol or extension filters.
 - **2026-12-30** (3 steps, 0 order attempts, $0.00): 12/30: No new orders. Holding 365 BB (filled 13.10, now 12.95), experiment E1229-2-b853, stop review 11.70, time exit ~Jan 21. Checked RBLX, FTNT, LSCC: all fail the vol or extension filters. Account about 95% cash. Journal updated with the cash reasons and the re-entry conditions.
+- **2026-12-31** (4 steps, 0 order attempts, $0.01): 12/31: No new orders. Holding 365 BB (cost 13.10, last 14.46, about +10%), experiment E1229-2-b853, stop review 11.70, time exit about Jan 21. Breadth fell to 34.9%, below my 45% trigger, so the entry filter still fails. LSCC and BBNX pass the momentum and vol filters but not breadth; both are on watch. Journal updated.
 
 ### Agent 3
 
-- **2026-12-26** (3 steps, 0 order attempts, $0.01): 12-26: No orders. Account 100% cash at 98,178.31. SPY is 0.5% above its 50-day (index gate open), but breadth is still 47.1%, under my 50% gate. Earnings check on the filter-passing momentum names (NTSK, LFTO, VRDN, UPBD, XERS): none report before 2027-02-09. Journal updated with the cash rationale and the entry rule: breadth above 50% on a fresh reading, then enter the best candidate (NTSK or LFTO first) at 5% with a stop and exit plan.
 - **2026-12-29** (3 steps, 0 order attempts, $0.01): 12-29: No orders. Account 100% cash at 98,178.31. SPY is 0.4% above its 50-day, but breadth is 45.1%, still under my 50% gate. Filter-passing names (NTSK, LFTO, VRDN, UPBD, XERS) are unchanged and earnings-clear through February. Staying in cash through the thin holiday sessions; re-entry rule is breadth above 50% with SPY above its 50-day, then NTSK or LFTO at 5% with stop and exit plan. Journal updated with the cash rationale.
 - **2026-12-30** (2 steps, 0 order attempts, $0.00): 12-30: No orders. Account 100% cash at 98,178.31 with no open orders. S&P fund is above its 50-day, but breadth fell to 41.7% (from 45.1%), still under my 50% entry gate. The filter-passing names (NTSK, LFTO, VRDN, UPBD, XERS) are earnings-clear until February, but I need a breadth reading above 50% before entering. Journal updated with the cash rationale and re-entry rule. Staying in cash.
+- **2026-12-31** (2 steps, 0 order attempts, $0.00): 2026-12-31: No orders. Account 100% cash at 98,178.31, no open orders. Breadth fell to 34.9% of liquid stocks above their 50-day (from 41.7%), far below my 50% entry gate, even though the S&P fund is near its 50-day. Filter-passing momentum names (NTSK, LFTO, VRDN, UPBD, XERS) remain earnings-clear until February, but I will not enter in a narrow, weakening tape. Journal updated with the cash rationale (now 17+ sessions above 75% cash) and the re-entry rule: breadth above 50% on a fresh reading with SPY above its 50-day, then NTSK or LFTO at 5% with stop and exit plan after re-checking earnings. Staying in cash into the 01-04 restart.
 
 ## Orders in the last 7 days
 

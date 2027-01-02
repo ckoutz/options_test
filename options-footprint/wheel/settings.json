@@ -1,5 +1,5 @@
 {
-  "start_date": null,
+  "start_date": "2027-01-05",
   "portfolios": {"A": {"account": 1, "what": "options wheel"},
                  "B": {"account": 2, "what": "equal dollars of the eight names, held"},
                  "C": {"account": 3, "what": "S&P 500 fund, held"}},

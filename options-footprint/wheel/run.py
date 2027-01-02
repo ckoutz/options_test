@@ -267,7 +267,7 @@ class Wheel:
                 skipped[name] = "frozen: the ledger and the broker disagree"
                 continue
             try:
-                earn = self.b.earnings(name, self.today) if self.s["names"][name]["earnings"] else None
+                earn = self.reports(name, save) if self.s["names"][name]["earnings"] else None
                 chain = self.b.chain(name, "put", self.s["min_days"], self.s["max_days"], self.today)
             except Exception as e:   # noqa: BLE001 - one name's data problem must not stop the others
                 self.error(f"{name}: no data for the weekly look: {e}")
@@ -312,6 +312,21 @@ class Wheel:
                 "stress_20": (r.get("stress") or {}).get("20%"), "stress_40": (r.get("stress") or {}).get("40%"),
                 "result": r["result"]} for r in rows])
         return R.rank_puts(self.s, scored, self.today), rows, skipped
+
+    def reports(self, name, save):
+        """(next report date, last report date). Finnhub's free plan lists upcoming dates but not past ones, so
+        every announced date is remembered and becomes the last report once it has passed."""
+        nxt, last = self.b.earnings(name, self.today)
+        seen = self.state.get(f"report_{name}")
+        if seen and dt.date.fromisoformat(seen) < self.today:
+            last = max(last or dt.date.min, dt.date.fromisoformat(seen))
+            if save:
+                self.put(f"last_report_{name}", last)
+        if not last and self.state.get(f"last_report_{name}"):
+            last = dt.date.fromisoformat(self.state[f"last_report_{name}"])
+        if nxt and save:
+            self.put(f"report_{name}", nxt)
+        return nxt, last
 
     def free_cash(self):
         broker = float(self.b.account(self.acct("A"))["cash"])

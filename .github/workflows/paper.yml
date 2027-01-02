@@ -53,7 +53,8 @@ permissions:
   issues: write      # a failed run opens an issue, which GitHub emails to the owner
 
 concurrency:
-  group: paper-traders
+  # Read-only jobs get their own queue, so they never wait for (or hold up) the trading run.
+  group: paper-traders${{ (github.event.inputs.command == 'wheel-preview' || github.event.inputs.command == 'wheel-crash-cost') && github.event.inputs.command || '' }}
   cancel-in-progress: false
 
 jobs:

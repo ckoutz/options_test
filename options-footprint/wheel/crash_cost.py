@@ -27,7 +27,7 @@ def main():
     for label, (days, sessions) in PERIODS.items():
         syms = [f"{n}.OPT" for n in NAMES if not (n == "PLTR" and label == "early 2020")]
         for what, schema, lo, hi in (("bid and ask, one minute at 10:00", "cbbo-1m", dt.time(10, 0), dt.time(10, 1)),
-                                     ("open interest", "statistics", dt.time(6, 0), dt.time(9, 30)),
+                                     ("open interest", "statistics", None, None),
                                      ("contract list", "definition", None, None)):
             got, err = [], ""
             for d in map(dt.date.fromisoformat, days):

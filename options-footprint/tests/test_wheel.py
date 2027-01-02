@@ -342,6 +342,14 @@ class WholeDays(unittest.TestCase):
         self.assertLessEqual(sum(R.collateral(w.pos("A")).values()), 96000)
         self.assertTrue(any("is free" in d["why"] for d in self.db.read("wheel_decisions")))
 
+    def test_report_dates_are_remembered(self):
+        self.b.earn = (dt.date(2027, 1, 8), None)
+        self.run_day(TUE)
+        self.b.earn = (None, None)                              # Finnhub forgets the date once it has passed
+        for days in (7, 14):
+            w = self.run_day(TUE + dt.timedelta(days=days))
+            self.assertEqual(w.reports("KO", True), (None, dt.date(2027, 1, 8)))
+
     def test_report(self):
         self.b.quote("KO", "P", 90, 1.0, 1.05)
         w = self.run_day(TUE)

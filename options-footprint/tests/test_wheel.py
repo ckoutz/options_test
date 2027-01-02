@@ -337,7 +337,7 @@ class WholeDays(unittest.TestCase):
     def test_cash_runs_out_in_score_order(self):
         for n, k in (("PLTR", 190), ("NVDA", 180), ("SPCX", 185), ("CSCO", 188), ("AAPL", 330)):
             self.b.price[n] = k + 10.0
-            self.b.quote(n, "P", k, 4.0, 4.1)
+            self.b.quote(n, "P", k, k * 0.025, k * 0.0255)
         w = self.run_day(TUE)
         self.assertLessEqual(sum(R.collateral(w.pos("A")).values()), 96000)
         self.assertTrue(any("is free" in d["why"] for d in self.db.read("wheel_decisions")))

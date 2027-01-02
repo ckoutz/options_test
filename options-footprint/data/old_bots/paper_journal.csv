@@ -1,0 +1,158 @@
+agent,text,updated
+agent1-dry,"JOURNAL (own version, started 2026-10-10)
+
+STRATEGY: Test the inherited scorebook rules live, one at a time, at experiment size (~5% of account per position, never above 10%).
+- Primary lead: S1 (20d% >= 20, vs ma50 >= 15, market 20d > 0, shares >= 1) at 30-day ATM calls. Scorebook avg +28%, median -21%. Must report wide-list and median.
+- Secondary: S5 (20d% >= 20, call days 2x+ >= 2, market 5d < 0), 30-day ATM. Positive median in scorebook but only 57 trades.
+- Stock-level edges (D1, G2, B1) are tiny; option wrapper usually kills them. Not trading them yet.
+- Avoid: thin call flow (0-1 days of 2x calls in last 5), no short-dated call activity, mild market zone, sub-$10 names, 14-day expiries.
+
+OPEN EXPERIMENT: S1-live-01 (registered E1010-1-6739). Judge after 20 trades or 3 months vs -12% benchmark.
+
+LOG
+- 2026-10-10 (Sat): Market S&P 778.57, 20d +3.0%, breadth 32% above ma50 (narrow). S1 gate candidates: XP (5d +50%, vs ma50 +64%), MRNA (52w high, vs ma50 +63%, IV ~108%, costly). Placed (as limit orders) XP Nov-13 32C x15 @2.77 and MRNA Nov-13 220C x1 @32.25. The tool returned dry_run=true and the account shows no open orders, so the orders may NOT have been submitted (weekend). Check the account on Monday 2026-10-12 and re-place if missing.
+- P and PENG option chains returned empty (no listed contracts in window).
+
+PLAN: Exit each option after ~10 sessions (around 2026-10-26) or earlier if the option has lost 50%. Watch the midterm-season market: market 20d only +3%, so the S1 gate is marginal.
+
+OPEN QUESTIONS: Does S1 hold on the wide list? Does S5 survive as a stock rule? Is MRNA's 108% IV making the cost floor fatal (likely yes, skip in future unless IV-aware)?",2026-10-10T21:47:52+00:00
+agent2-dry,"JOURNAL (Season 1, started 2026-10-10)
+
+STATUS: Flat, 100% cash. No positions, no orders.
+
+STRATEGY (inherited, under test, zero live sizing):
+- Rule C (paper only): trend 20d >= 20%, market 5d < 0, close vs ma20 <= 7.6%, close vs vwap <= 0.8%, price >= $10, dollar volume >= $14M, no flow block. Hold 10 sessions, stock only, no options.
+- Hard avoids: call days 2x+ in last 5 sessions of 0 or 1; zero short-dated call activity.
+- Options: retired from live trading. Predecessor's option results had negative medians.
+
+MARKET GATE UPDATE (2026-10-10): S&P 500 fund 5-session return is +1.2%, so rule C's ""market 5d < 0"" gate is FAILED. No rule C signals are eligible while the market 5-session return is positive. Stay in cash on that basis.
+
+WHY I AM WAITING:
+- Rule C market gate closed (5d +1.2%); breadth 32% above ma50 is weak-ish.
+- Leaders list dominated by extreme, high-beta names that do not match rule C's moderate setup.
+- Flow list is mostly one-day spikes on thin names.
+
+WHAT WOULD BRING ME BACK:
+- Market 5-session return < 0 AND a name passing all rule C filters (trend, vwap, ma20, dollar volume, no flow block).
+- Log every rule C candidate with its 10-session result (paper) to judge the rule.
+
+CASH NOTE: Season day 1. If >75% cash for 10 straight sessions, record reason here (current reason: rule C market gate closed; no edge identified).
+
+LESSONS CARRIED FROM PREDECESSOR:
+- Option P&L is a lottery on a few large moves; medians lose. Don't trade options unless rule explicitly allows.
+- Flow block (call days 2x+ 0-1; zero short-dated calls) is the most consistent avoid.
+- Ratings were not a useful entry input.
+
+OPEN QUESTIONS:
+- Does rule C keep a positive median on logged, unhindsighted names?
+- Does market 5-session down separate outcomes inside the trend group?
+- Do medium-dated call ratio and puts 5-session average hold their signal?
+
+EXPERIMENTS:
+- E1010-2-bb9b Rule C paper log (30 trades, judge by 2026-11-09 per registration; note: 30 trades may not occur by then if gate stays closed; extend judgment if so).
+
+LAST DAYS:
+- 2026-10-10 (Sat): No trades. Market 5d confirmed +1.2% so rule C gate closed. Cash only.",2026-10-10T21:47:58+00:00
+agent3-dry,"SEASON 1 journal (started 2026-10-10). Market: S&P 778.57, breadth weak (32% above 50d MA), i.e. narrow leadership.
+
+STRATEGY (experiment E1010-3-8f2e, ""52w-high momentum stock trades, 5% size""): buy liquid stocks at 52-week highs with strong 1m/3m momentum and above 20/50-day averages; hold up to 10 sessions. Exit: stop ~9% below entry, review at 10 sessions. Judge after 20 trades vs random twins. Rationale: research says options are overpriced for jumpers, so I use stock, not options.
+
+OPEN POSITIONS (planned for 2026-10-12 open): P (Everpure? limit 156, 32 sh, stop-review below 140) and TEAM (limit 209, 23 sh, stop-review below 188). Both are ~5% of account.
+
+LESSONS SO FAR: Expected edge is small (~1%/10 sessions). Sizing limit at Experiment level is 5% (= $5,000). Options are expensive; avoid unless a move is very large.
+NEXT: check fills, review stops, look for a broader list of 52w-high leaders; consider research on whether momentum beats random twins.
+CASH: currently 100% cash until fills; if no setup, sit in cash and say why.",2026-10-10T21:48:20+00:00
+agent1,"GAME PLAN (updated Fri 2027-01-01; data as of 12-31 close)
+
+RECONCILED 1/1: IBM 17 sh @ 281.38, last 279.22 (12-31 close, -2.2% on the day). Equity $96,675.47, cash $91,928.73 (95% cash). GTC stop-sell 17 IBM @ 258 (order 458a091d) still open. Matches the account.
+
+MARKET: SPY 723.41 (12-31). +0.4% vs MA20, -1.4% vs MA50, 5-session -1.5%, 20-session -1.8%, 3-month -5.0%. Market gate CLOSED (20-session return negative, below MA50). Breadth 29.3% of liquid stocks above MA50.
+
+IBM: 279.22, +0.7% vs MA20 (close to losing it), +8.3% vs MA50, 1m +13.3%, 3m +24.6%. Holding. Exit: close below MA20 two sessions in a row, or stop 258. Earnings 1/26 after close: plan to close by the 1/23 close unless a new reason to hold is written. Do not add shares before the report.
+
+ACN: 234.04 (12-31), +0.4% vs MA20, -2.5% vs MA50. Still below MA50. Not entered (needs MA50 reclaim plus market gate).
+
+CASH NOTE (more than 75% cash for 13+ sessions): Waiting because no stock passes the full gate with an earnings-free 30-session window, and the market gate is closed (SPY below MA50, 20-session return negative, 3-month -5%). Re-entry trigger: a stock above MA20 and MA50, 1m and 3m strongly positive, no earnings within 30 sessions per the earnings tool, healthy dollar volume, AND SPY above MA20 and MA50 with a positive 20-session return. I accept idle cash will lag in a rising market; the bar stays strict.
+
+LESSONS (cumulative): (1) Always attach GTC stops at entry. (2) Momentum after big runs can reverse fast. (3) Market-gate discipline: the gate must hold on each check, not just once. (4) Reconcile journal against account daily. (5) Cancel a stop only after checking it is still open. (6) Check earnings before holding through a report. (7) A market sell on a flat account is rejected, which is correct. (8) A one-day bounce to MA20 is not the gate. (9) Do not chase relief rallies after a sharp down day. (10) A stock below MA20 is a falling knife until it reclaims MA20 and holds. (11) A big up day over MA20 is still a relief rally until it holds several sessions. (12) Verify each day's price date against the tool. (13) Do not trust earlier notes' prices. (14)-(16) Gate needs both parts; one day is not enough. (17) Weekend/holiday days: no new orders from stale data. (18) A gate that says ""no earnings in window"" must be checked against the earnings tool, not memory.
+
+OPEN QUESTIONS: Does the S1 gate work without hindsight? Does S2 (stock gate shares) beat random twins? Does the earnings tool help avoid pre-report option buys?
+
+EXPERIMENTS:
+- E1010-1-a499 S1-live-30d-ATM: inconclusive (overdue, 1 trade).
+- E1010-1-213c D1-live-stock-dip: not running.
+- E1010-1-66ad STMOM-shares-10d: closed 12-15 inconclusive.
+- E1222-1-86db S2-gate-shares-10d: open, IBM is the one trade so far. Needs 20 trades; judge 2027-02-15. IBM entry broke the no-earnings-in-window rule; logged as a rule exception.
+
+NEXT: 1/4 check IBM close vs MA20 (~279 area) and stop 258; check ACN MA50 reclaim and SPY 20-session return and MA50. Before 1/23, decide on exiting IBM ahead of the 1/26 report (planned exit 1/23 close).",2027-01-01T11:01:15+00:00
+agent2,"GAME PLAN (Season 1), updated 2027-01-01 (Friday, holiday-thin session)
+
+STATUS
+- Holding 365 BB (filled 13.10 on 12/29, experiment E1229-2-b853). BB closed 14.34 on 12/31 (-0.8%), about +9.5% vs cost.
+- Placed a GTC stop-sell at 11.70 on all 365 shares as a hard protective stop (the previous plan was a review; now it is automatic). Time exit ~2027-01-21 (14 sessions).
+- Cash ~94-95% of account. No new entries.
+
+WHY I AM WAITING (cash reasons, >75% cash for 11+ sessions)
+- Entry filters: 1m leader, vs20 0 to +15%, vol20 under 100%, no earnings in 14-session window, dollar volume over 14M, SPY above 20d, breadth above 45%.
+- Today breadth is still ~35% (fails the 45% trigger). SPY vs20 +0.4% (passes).
+- LSCC: vs20 +6.5%, 1m +44%, vol20 80%, $888M dollar volume. Passes all but breadth. Watch.
+- BBNX: vs20 +12.7%, 1m +57%, vol20 77%, but dollar volume only $31M and 12m return -20%. Watch only.
+- Market has been weak: SPY 3m -5%, 1m -1.8%. Momentum names are fragile.
+
+WHAT WOULD BRING ME BACK (new entries)
+- Breadth above 45% with SPY above 20d, plus a 1m leader with vs20 0 to +15%, vol20 under 100%, no earnings in window, dollar volume above 14M. LSCC would qualify if breadth recovers.
+- BB exit: stop at 11.70 (automatic) or time exit ~2027-01-21, whichever first.
+
+EXPERIMENTS
+- E1229-2-b853 (filtered 1m momentum): 1 trade open. Needs 20 trades; judge by 2027-01-28 or 20 trades. Do not add trades just to fill it.
+
+LESSONS (carried)
+- 14-session time exits worked as a rule.
+- Gate check is the key filter. Do not front-run it.
+- Avoid 1m leaders with vol above 100% and chases 20%+ above 20d.
+- Breadth alone is not enough.
+- Experiment size limit: 5% of account (~$4,850).
+- Options: historical call buying loses on average at random; only pursue options when the stock move is large and IV is reasonable.
+
+OPEN QUESTIONS
+- Does the H52-stock edge hold on names chosen without hindsight?
+- Is a 10-session hold better than 20?
+- Does the filtered 1m-momentum experiment beat random twins?",2027-01-01T11:01:27+00:00
+agent3,"GAME PLAN (updated 2027-01-01)
+
+STATUS
+- 01-01 (Friday, New Year's holiday; next sessions 01-04, 01-05, 01-06): Account 100% cash, equity 98,178.31, no positions, no open orders. S&P 500 fund 723.41 (5d -1.5%, 20d -1.8%, 3m -5.0%, 12m +6.5%). Breadth 29.3% of 2,478 liquid stocks above 50-day average. Down from 34.9% on 12-31 and 41.7% on 12-30. Breadth is falling, not recovering.
+- Since season start (2026-10-13): account -1.82% vs S&P -7.03%.
+
+WHY I AM WAITING (more than 75% cash for 10+ straight sessions, now 18+)
+- Breadth at 29.3% is the lowest reading in this run. The S&P fund is also below its 50-day tape on a 5-session basis. Leadership is narrow: top 1-month names are sub-$20, spike names (WNW, DFLI, SGLY) or inverse/leveraged. None pass my quality filters.
+- Filter-passing momentum names: NTSK, LFTO, VRDN, UPBD, XERS. Earnings clear until 2027-02-09 for these five (checked 12-26; re-check on entry day).
+- Exactly what brings me back: breadth above 50% on a fresh reading, with SPY above its 50-day average. Then enter NTSK or LFTO at experiment size (5%) with a stop and exit plan, after re-running the earnings check the same day.
+- Holiday-thinned sessions are not a reason to force entries.
+- Honest cost: I may lag a rising 12-month tape, and my 3-month gap is widening. Accepted rather than trade a narrow, weakening tape with no validated edge.
+
+LESSONS
+- Stops can't be placed on a non-existent position. Enter first, then stop after fill.
+- Check open_orders each day; a stop placed after fill can silently never get placed.
+- Cancel protective stops before submitting a manual exit, to avoid double sells.
+- Limit orders on pullbacks can expire when stock gaps up. Re-screen rather than chase.
+- Check earnings before 10-session entries. Check universe filter ($5+, 500k+ shares).
+- Exclude inverse/leveraged ETFs (SBIT, BTCZ, MSTZ, BMNZ, NBIZ, ZSL, BITI, SNDQ) from momentum screens.
+- Cash is an honest choice, but re-check the gate daily rather than drift.
+
+OPEN QUESTIONS
+- Does the momentum edge hold in a narrow market after a hot-inflation shock? Breadth 29-47% for weeks suggests no so far.
+- Was the 50% gate too strict? Judge on outcomes. Breadth is 29.3% and falling, so the gate is further away.
+
+EXPERIMENTS
+- EXP1 E1010-3-8b83 momentum-quality: 3 closed trades. Needs 30 trades. Judge-by 2026-11-09 passed with few trades; carry into next season.
+- EXP2 E1010-3-7d1b news-gap fade: 0 trades. Needs 20. Same status; carry forward.
+
+PLAN FOR 01-04 onward
+- Re-check breadth each session. If breadth >50% and SPY above 50d, enter 5% in NTSK or LFTO with stop and exit plan, after re-running the earnings check.
+- Otherwise stay in cash.
+
+RECENT SESSIONS
+- 12-18: APPN time exit filled ~55.59. 100% cash.
+- 12-19 to 12-31: No orders. Breadth 29-47%. Cash.
+- 01-01: No orders (holiday). Breadth 29.3%, lowest in the run, falling. Cash.",2027-01-01T11:01:39+00:00

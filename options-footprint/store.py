@@ -114,7 +114,27 @@ PAPER_ORDER_COLS = {"id": T, "agent": T, "created": T, "symbol": T, "asset": T, 
                     "order_type": T, "limit_price": F, "status": T, "strategy": T, "reason": T,
                     "exit_plan": T, "rejected": T}
 
+# The wheel test (see wheel/): every order with the quote behind it, every fill at paper and worse prices,
+# every contract scored, every decision, and daily values for the three portfolios.
+WHEEL_TABLES = {
+    "wheel_state": ({"k": T, "v": T}, ["k"]),
+    "wheel_runs": ({"day": D, "started": T, "finished": T, "status": T, "notes": T}, ["day"]),
+    "wheel_orders": ({"id": T, "created": T, "day": D, "portfolio": T, "symbol": T, "underlying": T, "side": T,
+                      "qty": F, "notional": F, "limit_price": F, "bid": F, "ask": F, "rule": T, "status": T,
+                      "filled_qty": F, "filled_price": F}, ["id"]),
+    "wheel_fills": ({"id": T, "ts": T, "day": D, "portfolio": T, "symbol": T, "underlying": T, "kind": T,
+                     "qty": F, "paper_price": F, "price": F, "fee": F, "cash": F, "note": T}, ["id"]),
+    "wheel_candidates": ({"day": D, "contract": T, "name": T, "spot": F, "strike": F, "expiration": D, "days": I,
+                          "sessions": I, "delta": F, "bid": F, "ask": F, "spread_pct": F, "open_interest": I,
+                          "windows": I, "short_history": T, "avg_profit": F, "bad_case": F, "score": F,
+                          "stress_20": F, "stress_40": F, "result": T}, ["day", "contract"]),
+    "wheel_decisions": ({"id": T, "ts": T, "day": D, "portfolio": T, "name": T, "action": T, "why": T}, ["id"]),
+    "wheel_equity": ({"portfolio": T, "day": D, "equity": F, "paper_equity": F, "cash": F, "set_aside": F,
+                      "stock_value": F, "option_value": F, "idle": F}, ["portfolio", "day"]),
+}
+
 TABLES = {
+    **WHEEL_TABLES,
     "paper_journal": (PAPER_JOURNAL_COLS, ["agent"]),
     "paper_days": (PAPER_DAY_COLS, ["agent", "day"]),
     "paper_requests": (PAPER_REQUEST_COLS, ["id"]),
@@ -160,7 +180,7 @@ CSV_FILES = {"events": "events.csv", "controls": "controls.csv", "daily": "daily
              "paper_journal": "paper_journal.csv", "paper_days": "paper_days.csv",
              "paper_requests": "paper_requests.csv", "paper_experiments": "paper_experiments.csv",
              "paper_watchlists": "paper_watchlists.csv", "paper_equity": "paper_equity.csv",
-             "paper_orders": "paper_orders.csv"}
+             "paper_orders": "paper_orders.csv", **{t: f"{t}.csv" for t in WHEEL_TABLES}}
 
 
 def _to_db(value, kind):

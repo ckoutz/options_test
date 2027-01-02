@@ -1,16 +1,28 @@
 name: Paper traders
 
-# Three AI agents trade Alpaca paper accounts once a day, after the nightly data job (see paper/trader.py).
+# The wheel test: three rule-based paper portfolios (see options-footprint/wheel/).
+# GitHub often starts scheduled jobs hours late, so there are several chances a day. An early one waits for
+# 10:00 New York time; once a day's run has succeeded, the rest exit at once.
 on:
   schedule:
-    - cron: "15 3 * * 2-6"     # 03:15 UTC Tuesday-Saturday = after each weekday's close and nightly data
+    - cron: "17 5 * * 1-5"
+    - cron: "47 9 * * 1-5"
+    - cron: "47 12 * * 1-5"
+    - cron: "17 15 * * 1-5"
+    - cron: "17 17 * * 1-5"
   workflow_dispatch:
     inputs:
       command:
         description: "What to run"
         type: choice
-        default: smoke
+        default: wheel-preview
         options:
+          - wheel-preview
+          - wheel-day
+          - wheel-report
+          - wheel-old-bots
+          - wheel-close-old
+          - wheel-crash-cost
           - smoke
           - check
           - dry-run
@@ -23,6 +35,9 @@ on:
       agents:
         description: "Which agents (day / dry-run), e.g. 1,2,3"
         default: "1,2,3"
+      approved:
+        description: "wheel-close-old: the approved list, e.g. 1:IBM:17,2:BB:365"
+        default: ""
       request_id:
         description: "respond: the request id"
         default: ""
@@ -35,15 +50,17 @@ on:
 
 permissions:
   contents: write
+  issues: write      # a failed run opens an issue, which GitHub emails to the owner
 
 concurrency:
-  group: paper-traders
+  # Read-only jobs get their own queue, so they never wait for (or hold up) the trading run.
+  group: paper-traders${{ (github.event.inputs.command == 'wheel-preview' || github.event.inputs.command == 'wheel-crash-cost') && github.event.inputs.command || '' }}
   cancel-in-progress: false
 
 jobs:
   paper:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 358
     defaults:
       run:
         working-directory: options-footprint
@@ -59,6 +76,8 @@ jobs:
       PAPER3_SECRET: ${{ secrets.PAPER3_SECRET }}
       LLM_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+      DATABENTO_API_KEY: ${{ secrets.DATABENTO_API_KEY }}
+      APPROVED: ${{ github.event.inputs.approved }}
       LLM_BASE_URL: https://openrouter.ai/api/v1
     steps:
       - uses: actions/checkout@v4
@@ -67,6 +86,8 @@ jobs:
           python-version: "3.12"
       - name: Install the database driver
         run: pip install --quiet "psycopg[binary]"
+      - name: Test the rules before using them
+        run: python -m unittest discover -s tests
       - name: Restore the local copy of the daily table
         uses: actions/cache/restore@v4
         with:
@@ -77,8 +98,11 @@ jobs:
         id: run
         run: |
           CMD="${{ github.event.inputs.command }}"
-          if [ -z "$CMD" ]; then CMD=day; fi          # the schedule runs the trading day
+          if [ -z "$CMD" ]; then CMD=wheel-day; fi    # what the schedule runs
           case "$CMD" in
+            wheel-crash-cost) pip install --quiet databento && python wheel/crash_cost.py ;;
+            wheel-close-old) python wheel/run.py close-old --approved "$APPROVED" ;;
+            wheel-*) python wheel/run.py "${CMD#wheel-}" ;;
             check) python paper/check.py ;;
             smoke) python paper/trader.py smoke --agent 3 ;;
             dry-run) python paper/trader.py day --agents "${{ github.event.inputs.agents || '1,2,3' }}" --dry-run ;;
@@ -99,11 +123,21 @@ jobs:
       - name: Commit the reports
         if: always()
         run: |
-          ls PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md 2>/dev/null | grep -q . || exit 0
+          ls PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md WHEEL.md WHEEL_PREVIEW.md OLD_BOTS.md CRASH_DATA_COST.md 2>/dev/null | grep -q . || exit 0
           git config user.name "options-footprint-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md; do if [ -f $f ]; then git add $f; fi; done
+          for f in PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md WHEEL.md WHEEL_PREVIEW.md OLD_BOTS.md CRASH_DATA_COST.md; do if [ -f $f ]; then git add $f; fi; done
+          if [ -d data/old_bots ]; then git add data/old_bots; fi
           git diff --cached --quiet && exit 0
           git commit -q -m "Paper traders $(date -u '+%Y-%m-%d %H:%M')"
           for i in 1 2 3; do git pull --rebase -q -X theirs && git push -q && exit 0; sleep 5; done
           exit 1
+      - name: Raise an alert if the scheduled run failed
+        if: ${{ failure() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Wheel test: run failed on $(date -u +%Y-%m-%d)"
+          [ "$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number -q length)" = "0" ] || exit 0
+          gh issue create -R "$GITHUB_REPOSITORY" --title "$title" \
+            --body "See the errors in options-footprint/WHEEL.md and $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

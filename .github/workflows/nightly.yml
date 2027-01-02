@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  issues: write      # the wheel watchdog opens an issue when a day was missed
   actions: write     # lets an unfinished backfill launch its next round
 
 concurrency:
@@ -142,3 +143,19 @@ jobs:
             gh workflow run ladder.yml --ref "${{ github.ref_name }}" -f universe=wide
             echo "Wide history done; launched the wide-list ladder."
           fi
+
+      - name: Alert if the wheel test missed its last session
+        if: ${{ !cancelled() && github.event_name == 'schedule' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAPER1_KEY_ID: ${{ secrets.PAPER1_KEY_ID }}
+          PAPER1_SECRET: ${{ secrets.PAPER1_SECRET }}
+          PAPER2_KEY_ID: ${{ secrets.PAPER2_KEY_ID }}
+          PAPER2_SECRET: ${{ secrets.PAPER2_SECRET }}
+          PAPER3_KEY_ID: ${{ secrets.PAPER3_KEY_ID }}
+          PAPER3_SECRET: ${{ secrets.PAPER3_SECRET }}
+        run: |
+          python wheel/run.py watchdog > watchdog.txt 2>&1 && { cat watchdog.txt; exit 0; }
+          cat watchdog.txt
+          gh issue create -R "$GITHUB_REPOSITORY" --title "Wheel test: a run was missed or failed ($(date -u +%Y-%m-%d))" \
+            --body "$(tail -3 watchdog.txt)"

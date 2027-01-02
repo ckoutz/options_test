@@ -91,6 +91,9 @@ class Fake:
         days = [dt.date(2025, 1, 1) + dt.timedelta(days=i) for i in range(len(self.hist))]
         return {x: self.expiry_close.get(x) or [(d.isoformat(), c) for d, c in zip(days, self.hist)] for x in syms}
 
+    def raw_close(self, sym, day):
+        return dict(self.closes([sym], 1)[sym]).get(day.isoformat())
+
     def chain(self, name, kind, lo, hi, today, n=1):
         return [dict(q) for q in self.quotes.values() if q["name"] == name
                 and R.parse_occ(q["contract"])["type"] == kind]

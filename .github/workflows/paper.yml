@@ -23,6 +23,8 @@ on:
           - wheel-old-bots
           - wheel-close-old
           - wheel-crash-cost
+          - wheel-crash-sample
+          - wheel-crash-test
           - smoke
           - check
           - dry-run
@@ -54,7 +56,7 @@ permissions:
 
 concurrency:
   # Read-only jobs get their own queue, so they never wait for (or hold up) the trading run.
-  group: paper-traders${{ (github.event.inputs.command == 'wheel-preview' || github.event.inputs.command == 'wheel-crash-cost') && github.event.inputs.command || '' }}
+  group: paper-traders${{ github.event.inputs.command == 'wheel-preview' && '-preview' || startsWith(github.event.inputs.command, 'wheel-crash-') && '-crash' || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -94,6 +96,13 @@ jobs:
           path: options-footprint/data/daily_mirror.sqlite
           key: daily-mirror-${{ github.run_id }}
           restore-keys: daily-mirror-
+      - name: Restore bought crash data
+        if: startsWith(github.event.inputs.command, 'wheel-crash-')
+        uses: actions/cache/restore@v4
+        with:
+          path: options-footprint/data/cache/crash
+          key: crash-data-${{ github.run_id }}
+          restore-keys: crash-data-
       - name: Run
         id: run
         run: |
@@ -101,6 +110,7 @@ jobs:
           if [ -z "$CMD" ]; then CMD=wheel-day; fi    # what the schedule runs
           case "$CMD" in
             wheel-crash-cost) pip install --quiet databento && python wheel/crash_cost.py ;;
+            wheel-crash-*) pip install --quiet databento && python wheel/crash.py "${CMD#wheel-crash-}" ;;
             wheel-close-old) python wheel/run.py close-old --approved "$APPROVED" ;;
             wheel-*) python wheel/run.py "${CMD#wheel-}" ;;
             check) python paper/check.py ;;
@@ -114,6 +124,12 @@ jobs:
             respond) python paper/trader.py respond --id "${{ github.event.inputs.request_id }}" \
                        --status "${{ github.event.inputs.status }}" --response "${{ github.event.inputs.response }}" ;;
           esac
+      - name: Keep bought crash data
+        if: ${{ always() && startsWith(github.event.inputs.command, 'wheel-crash-') }}
+        uses: actions/cache/save@v4
+        with:
+          path: options-footprint/data/cache/crash
+          key: crash-data-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Save the local copy of the daily table
         if: always()
         uses: actions/cache/save@v4
@@ -123,10 +139,10 @@ jobs:
       - name: Commit the reports
         if: always()
         run: |
-          ls PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md WHEEL.md WHEEL_PREVIEW.md OLD_BOTS.md CRASH_DATA_COST.md 2>/dev/null | grep -q . || exit 0
+          ls PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md WHEEL.md WHEEL_PREVIEW.md OLD_BOTS.md CRASH_DATA_COST.md CRASH_TEST.md 2>/dev/null | grep -q . || exit 0
           git config user.name "options-footprint-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md WHEEL.md WHEEL_PREVIEW.md OLD_BOTS.md CRASH_DATA_COST.md; do if [ -f $f ]; then git add $f; fi; done
+          for f in PAPER.md PAPER_CHECK.md PAPER_ERROR.md PAPER_SMOKE.md PAPER_RESEARCH.md LEAPS.md WHEEL.md WHEEL_PREVIEW.md OLD_BOTS.md CRASH_DATA_COST.md CRASH_TEST.md; do if [ -f $f ]; then git add $f; fi; done
           if [ -d data/old_bots ]; then git add data/old_bots; fi
           git diff --cached --quiet && exit 0
           git commit -q -m "Paper traders $(date -u '+%Y-%m-%d %H:%M')"

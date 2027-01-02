@@ -111,6 +111,13 @@ class Broker:
         bars = AP.daily_bars(syms, days=int(365.25 * years) + 1)
         return {s: [(b["date"], b["close"]) for b in v if b["date"] < today] for s, v in bars.items()}
 
+    def raw_close(self, sym, day):
+        """The closing price as it was quoted that day (no dividend adjustment), to compare with a strike."""
+        pages = AP.get_pages(f"{DATA}/v2/stocks/bars", AP.data_keys(), {
+            "symbols": sym, "timeframe": "1Day", "start": day.isoformat(), "end": day.isoformat(),
+            "adjustment": "raw", "feed": "sip"}, "bars")
+        return next((b["c"] for p in pages for b in p.get(sym, []) if b["t"][:10] == day.isoformat()), None)
+
     def chain(self, sym, kind, lo, hi, today, n=1):
         """Quotes and greeks (Alpaca's free 'indicative' feed) joined with open interest."""
         span = {"expiration_date_gte": (today + dt.timedelta(days=lo)).isoformat(),

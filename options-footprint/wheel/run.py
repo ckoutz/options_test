@@ -177,7 +177,7 @@ class Wheel:
             name = o["root"]
             close = None
             if o["expiration"] < self.today:
-                close = dict(self.b.closes([name], 1).get(name, [])).get(o["expiration"].isoformat())
+                close = self.b.raw_close(name, o["expiration"])
             rows, err = R.settle(sym, mine[sym], name, mine.get(name, 0.0), actual.get(name, 0.0), close, self.today)
             if err:
                 self.error(f"[{p}] {err}. {name} is frozen until this is sorted out.")
